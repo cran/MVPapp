@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Using MVPapp with AI</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Using MVPapp with AI</h1>
+
+
+
+<p><em>Last updated: 2026-12-03</em></p>
+<div id="motivation" class="section level2">
+<h2>Motivation</h2>
+<p>You can ask an AI assistant such as Claude to run MVP for you, in
+plain language:</p>
+<blockquote>
+<p>Use MVP to simulate 100 mg once daily for a week in 50 adults with a
+one-compartment oral model, and show me the concentrations over
+time.</p>
+</blockquote>
+<p>The assistant picks the model, sets up the dosing and the virtual
+patients, runs the simulation with MVPapp, and shows you the plot and
+the key numbers, together with the assumptions it made. You do not need
+to know R or install anything on your computer.</p>
+<p>Everything the app does is available this way: simulations with a
+built-in model or your own (from a paper, a NONMEM run or model code),
+virtual populations, comparing doses, the percentage of patients above a
+target, parameter sensitivity, and exploring your own data. The results
+come from MVPapp itself, so they are the same as in the app.</p>
+</div>
+<div id="setup" class="section level2">
+<h2>Setup</h2>
+<p>Pick the line that best describes your situation (you only do this
+once).</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>What you have</th>
+<th>What to set up</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>An AI chat app that supports skills and can run code (e.g. Claude),
+no R</td>
+<td>The MVPapp skill</td>
+<td>2 minutes</td>
+</tr>
+<tr class="even">
+<td>R and MVPapp on your computer, and Claude desktop or Claude
+Code</td>
+<td>The MVPapp plugin</td>
+<td>5 minutes</td>
+</tr>
+<tr class="odd">
+<td>R and MVPapp on your computer, and another assistant that supports
+MCP (e.g. Codex, Gemini CLI, Cursor)</td>
+<td>MVPapp’s MCP server (see “Technical details” at the end)</td>
+<td>10 minutes</td>
+</tr>
+</tbody>
+</table>
+<div id="no-r-an-ai-chat-app-with-skills" class="section level3">
+<h3>No R: an AI chat app with skills</h3>
+<p>MVPapp’s skill is a folder in the open <a href="https://agentskills.io">Agent Skills</a> format, so it is not tied
+to one assistant. The assistant installs MVPapp in its own workspace in
+the cloud and runs it there. You need an app that supports skills and
+can run code with internet access (MVPapp is installed from GitHub and
+the Ubuntu package archives). It has been tested with Claude.</p>
+<ol style="list-style-type: decimal">
+<li>In the app’s settings, turn on code execution (in Claude:
+<strong>Settings &gt; Capabilities</strong>, “Create and edit
+files”).</li>
+<li>Download <a href="https://github.com/stevechoy/MVPapp/raw/master/claude-plugin/mvpapp-skill.zip"><code>mvpapp-skill.zip</code></a>.</li>
+<li>Add it as a skill (in Claude: <strong>Customize &gt;
+Skills</strong>, click <strong>+</strong>, then <strong>Create skill
+&gt; Upload a skill</strong>, and choose the file). Upload the ZIP as it
+is, not just the <code>SKILL.md</code> inside it: it also holds the
+installer and the reference files the skill needs.</li>
+</ol>
+<p>That’s it. The first request in each new conversation takes about 2
+minutes while the assistant sets up MVPapp; after that, answers come in
+seconds. Everything runs in the assistant’s workspace except opening
+results in the MVPapp app, which needs R on your own computer.</p>
+<p><strong>If your organisation manages the app</strong>, an
+administrator may need to turn on code execution, skills and network
+access, or can add the skill for everyone. In Claude (Team or Enterprise
+plans), an owner controls these settings:</p>
+<ul>
+<li><strong>Organization settings &gt; Plugins &amp; skills &gt;
+Policy</strong>: “Cloud code execution and file creation” and “Skills”
+must be on. Users can upload their own skills only if “User-created
+skills” is on; otherwise, or to save everyone steps 2 and 3, an owner
+can upload <code>mvpapp-skill.zip</code> once for the whole organisation
+(<strong>Add &gt; Upload a skill</strong> on the same page).</li>
+<li><strong>Organization settings &gt; Capabilities</strong>, network
+access: the default (“package managers only”) is enough, as it includes
+GitHub and the Ubuntu package archives, which the installer uses. MVPapp
+cannot be installed if network access is turned off. To start from a
+link or DOI of a paper, also allow <code>www.ebi.ac.uk</code> (Europe
+PMC); attaching the paper works without it.</li>
+</ul>
+<p><strong>No install usage (prompt-only)</strong>: in an AI chat app
+that can run code with internet access, you can also start a
+conversation by pasting this paragraph before your request:</p>
+<pre class="text"><code>Use MVP (the MVPapp R package) for this. First set it up: run &quot;git clone --depth 1 https://github.com/stevechoy/MVPapp&quot;,
+then &quot;bash MVPapp/claude-plugin/skills/mvpapp/scripts/install_mvpapp.sh&quot;, and read
+MVPapp/claude-plugin/skills/mvpapp/SKILL.md and the reference files it points to, and follow them.</code></pre>
+<p>Without the skill or this paragraph, the assistant does not know how
+to install MVPapp in its workspace and will tell you it cannot run
+it.</p>
+</div>
+<div id="r-and-mvpapp-on-your-computer" class="section level3">
+<h3>R and MVPapp on your computer</h3>
+<p>MVPapp then runs on your own computer: your files stay there, and the
+assistant can open results in the MVPapp app for you. The assistant
+connects to MVPapp’s tools through the Model Context Protocol (MCP). For
+Claude, the MVPapp plugin sets this up:</p>
+<ul>
+<li><strong>Claude desktop app</strong>: go to <strong>Customize &gt;
+Plugins &gt; Add &gt; Add marketplace</strong>, enter
+<code>stevechoy/MVPapp</code>, then install <strong>mvpapp</strong>.
+When asked for <code>Rscript</code>, give the full path that
+<code>MVPapp::mvp_mcp_config()</code> prints in R (on Windows, e.g.
+<code>C:/Program Files/R/R-4.5.1/bin/Rscript.exe</code>). Alternatively,
+run <code>MVPapp::mvp_mcp_config(install = TRUE)</code> in R and restart
+the Claude desktop app.</li>
+<li><strong>Claude Code</strong>: run
+<code>claude plugin marketplace add stevechoy/MVPapp</code>, then
+<code>claude plugin install mvpapp@mvpapp</code>.</li>
+</ul>
+<p>For other assistants that support MCP (e.g. OpenAI Codex, Gemini CLI,
+Cursor), see “Technical details” at the end. The MVPapp tools need the
+optional packages mcptools and ellmer:
+<code>install.packages(c(&quot;mcptools&quot;, &quot;ellmer&quot;))</code>.</p>
+</div>
+</div>
+<div id="example-requests" class="section level2">
+<h2>Example requests</h2>
+<p>Start your request with “Use MVP” (or “Use MVPapp”: the assistant
+knows both names) so it knows which tool to use, and say what you know:
+the dose and schedule, the units, and who the patients are. Anything you
+leave out is filled in with the model’s default values, which the
+assistant lists for you.</p>
+<div id="simulate-a-dosing-regimen" class="section level3">
+<h3>Simulate a dosing regimen</h3>
+<blockquote>
+<p>Use MVP to simulate 100 mg once daily for a week in 50 adults with a
+one-compartment oral model, and show me the concentrations over
+time.</p>
+</blockquote>
+<blockquote>
+<p>Use MVP to simulate a two-compartment model with CL = 3 L/h and Vc =
+10 L: a 500 mg 1-hour infusion, then 250 mg every 12 hours for 3 days,
+in a typical 70 kg adult.</p>
+</blockquote>
+<blockquote>
+<p>Use MVP to simulate a loading dose of 100 mg, then 50 mg once weekly
+for 12 weeks, with a two-compartment model. Show the concentrations in
+weeks on a log scale.</p>
+</blockquote>
+<p>You get a plot of the concentrations (the median and the 95% range
+for a population), the peak, trough and AUC, and the list of doses and
+parameter values used.</p>
+</div>
+<div id="choose-the-patients" class="section level3">
+<h3>Choose the patients</h3>
+<blockquote>
+<p>Use MVP to simulate 10 mg/kg once daily for 5 days in 100 children
+aged 6 to 12, using the CDC growth data. How do concentrations differ
+between the lightest and heaviest children?</p>
+</blockquote>
+<blockquote>
+<p>Use MVP to simulate 200 adults aged 40 to 75 from NHANES, with
+creatinine clearance normally distributed (mean 60, SD 20 mL/min) and
+30% Japanese patients. Show me a summary of the simulated patients.</p>
+</blockquote>
+<p>Virtual patients are drawn from the NHANES (US adults and children),
+CDC or WHO (children) growth data, with extra characteristics you
+describe.</p>
+</div>
+<div id="compare-doses-and-check-targets" class="section level3">
+<h3>Compare doses and check targets</h3>
+<blockquote>
+<p>With MVP, compare 200 mg once daily and 100 mg twice daily over 2
+weeks in 200 adults. What percentage of patients stay above 0.5 mg/L at
+the trough?</p>
+</blockquote>
+<blockquote>
+<p>Use MVP to find which dose keeps 90% of patients above 2 mg/L at the
+trough at steady state: 50, 100 or 200 mg once daily.</p>
+</blockquote>
+<blockquote>
+<p>Use MVP to compare Model 1 (CL = 3 L/h) and Model 2 (CL = 6 L/h) for
+100 mg once daily, as box plots of the trough concentration on the last
+day.</p>
+</blockquote>
+<p>You get the profiles side by side, box plots or a table of exposures,
+and the percentage of patients above (or below) the target.</p>
+</div>
+<div id="start-from-a-published-model" class="section level3">
+<h3>Start from a published model</h3>
+<p>Give the link or DOI of the paper. The assistant downloads the paper
+and its supplementary files (the model code is often there), loads the
+final model, and uses the study’s dosing, patients and sampling times
+unless you say otherwise.</p>
+<blockquote>
+<p>Use MVP to simulate the model from this paper with the dosing they
+studied: <em>(paste its DOI or link)</em></p>
+</blockquote>
+<blockquote>
+<p>Use MVP to simulate the final model in PMC7654321 in 200 children
+aged 2 to 11, at the doses the study used. Show the concentrations at
+the study’s sampling times.</p>
+</blockquote>
+<blockquote>
+<p>Use MVP to simulate the model in this paper’s supplementary NONMEM
+code for 12 weeks of the recommended dose, and compare the steady-state
+exposure with what the paper reports.</p>
+</blockquote>
+<p>You get the model it used (the file or table), each default it took
+from the study (with the section or table), the simulation, and a
+comparison with the exposures the paper reports. Open-access papers work
+best. For a paywalled paper, it works only if your computer has access
+to it; otherwise the assistant asks you to attach the PDF and the
+supplementary files. When MVPapp runs in the assistant’s workspace (no
+R), allow <code>www.ebi.ac.uk</code> (Europe PMC) in the app’s network
+settings first.</p>
+</div>
+<div id="start-from-a-model-you-already-have" class="section level3">
+<h3>Start from a model you already have</h3>
+<blockquote>
+<p><em>(attach the paper as a PDF)</em> Use MVP to simulate the final
+model in this paper: 300 mg every 3 weeks for 6 cycles in 100 patients
+aged 40 to 75. List every parameter value you used and the table it came
+from.</p>
+</blockquote>
+<blockquote>
+<p><em>(attach the NONMEM control stream, e.g. run7.mod, and its
+run7.ext)</em> Use MVP to simulate this NONMEM model with 10 mg/kg every
+2 weeks in 100 adults, and plot the concentrations.</p>
+</blockquote>
+<blockquote>
+<p>Use MVP to simulate this model: one compartment with first-order
+absorption, ka = 1.2 /h, CL = 4 L/h, V = 35 L, 30% variability on CL and
+V. Dose 50 mg twice daily for 10 days.</p>
+</blockquote>
+<p>The assistant translates the model into MVPapp’s format using the
+same instructions as the app’s AI translation, checks that it works, and
+tells you which values it took from where. Attach the NONMEM
+<code>.ext</code> file too, so it uses the final estimates rather than
+the initial ones.</p>
+</div>
+<div id="get-the-model-as-code" class="section level3">
+<h3>Get the model as code</h3>
+<p>You can also ask only for the translation, e.g. to check the model or
+to use it in the app later.</p>
+<blockquote>
+<p><em>(attach the paper as a PDF)</em> Use MVP to translate the final
+model in this paper into mrgsolve code and give me the .cpp file. List
+each parameter value and the table it came from.</p>
+</blockquote>
+<blockquote>
+<p><em>(attach run7.mod and run7.ext)</em> Use MVP to translate this
+NONMEM model to mrgsolve and give me the .cpp file.</p>
+</blockquote>
+<blockquote>
+<p><em>(attach the paper as a PDF)</em> Use MVP to translate the final
+model in this paper into rxode2 code.</p>
+</blockquote>
+<blockquote>
+<p><em>(attach the paper as a PDF)</em> Use MVP to write this model as a
+NONMEM control stream.</p>
+</blockquote>
+<p>For mrgsolve, you get a <code>.cpp</code> file that has compiled in
+MVPapp, the parameter values with where each came from, and what was
+checked. Open it in the app with “Upload External .cpp File”, or in
+mrgsolve. For NONMEM or rxode2, you get a <code>.ctl</code> or
+<code>.R</code> file written with the app’s NONMEM or rxode2
+instructions: MVPapp checks that a control stream has the blocks it
+needs, and rxode2 code is checked by rxode2 where it is installed, but
+MVPapp cannot run either, so check them in NONMEM or rxode2. This needs
+no API key: the assistant translates the model itself, with the same
+instructions as the app’s AI translation.</p>
+</div>
+<div id="work-with-your-own-data" class="section level3">
+<h3>Work with your own data</h3>
+<blockquote>
+<p><em>(attach a de-identified CSV)</em> Use MVP to summarise this
+dataset, plot concentration over time coloured by dose, and run a
+non-compartmental analysis (NCA) on the first dose.</p>
+</blockquote>
+<blockquote>
+<p>Use MVP to overlay my observed data on the simulation, only the
+plasma concentrations (CMT 2), with the median of the data.</p>
+</blockquote>
+<blockquote>
+<p>Use MVP to show the correlations between weight, age and creatinine
+clearance in my dataset, and histograms of each.</p>
+</blockquote>
+<p>If MVPapp runs on your computer, give the file’s location instead of
+attaching it, e.g. <code>C:/data/study1.csv</code>.</p>
+</div>
+<div id="understand-what-drives-exposure" class="section level3">
+<h3>Understand what drives exposure</h3>
+<blockquote>
+<p>Use MVP to show which parameters affect the AUC the most for this
+model, as a tornado plot.</p>
+</blockquote>
+<blockquote>
+<p>Use MVP to show what happens to the trough concentration if clearance
+is halved or doubled.</p>
+</blockquote>
+</div>
+<div id="keep-and-share-the-results" class="section level3">
+<h3>Keep and share the results</h3>
+<blockquote>
+<p>Give me a file that a pharmacometrician can use to reproduce this
+simulation.</p>
+</blockquote>
+<blockquote>
+<p>Give me one file that reproduces this comparison.</p>
+</blockquote>
+<blockquote>
+<p>Save the simulated concentrations as a CSV file.</p>
+</blockquote>
+<blockquote>
+<p>Open both regimens in the MVP app so I can keep exploring. <em>(R on
+your computer only.)</em></p>
+</blockquote>
+</div>
+<div id="follow-up-requests" class="section level3">
+<h3>Follow-up requests</h3>
+<p>Once you have a result, keep the conversation going:</p>
+<blockquote>
+<p>Now double the dose.</p>
+</blockquote>
+<blockquote>
+<p>Use 500 patients instead.</p>
+</blockquote>
+<blockquote>
+<p>Zoom in on the last day, on a log scale.</p>
+</blockquote>
+<blockquote>
+<p>Only show me the trough concentrations, as a table.</p>
+</blockquote>
+</div>
+</div>
+<div id="checking-the-answers" class="section level2">
+<h2>Checking the answers</h2>
+<p>Treat the assistant like a capable colleague whose work you
+review:</p>
+<ul>
+<li><strong>Check the dosing and the parameter values</strong> it
+reports against what you asked for, and, for a model from a paper,
+against the paper’s tables.</li>
+<li><strong>Read the assumptions</strong>: the route (oral or IV), the
+units, the dosing compartment, any effect of body weight in the model,
+and values left at their defaults.</li>
+<li><strong>Ask why</strong> if a number surprises you (“why is the
+trough so low?”), or ask for the plot on a log scale.</li>
+<li>For a decision that matters, ask for the reproducible file (above)
+and have it checked by a pharmacometrician.</li>
+</ul>
+</div>
+<div id="privacy-and-limits" class="section level2">
+<h2>Privacy and limits</h2>
+<ul>
+<li><strong>Data</strong>: when MVPapp runs in the assistant’s workspace
+(no R), files you attach and the results are processed on the provider’s
+servers. Use de-identified data only. With MVPapp on your computer, your
+files stay there.</li>
+<li><strong>Publications</strong>: papers are downloaded from Europe PMC
+(open access) or the publisher, under your access. Check that the model
+and the study design were read correctly.</li>
+<li><strong>Assistants</strong>: the skill and the MCP tools follow open
+standards (Agent Skills, MCP) and are not tied to one assistant, but
+they have been tested with Claude. The skill needs an app that supports
+skills and can run code with internet access; the MCP tools need an
+assistant that can start a local MCP server (e.g. Claude desktop, Claude
+Code, OpenAI Codex, Gemini CLI, Cursor). Chat apps that only connect to
+remote MCP servers cannot use the tools on your computer, but may still
+use the skill.</li>
+<li><strong>The app</strong>: opening results in the MVPapp app needs
+MVPapp on your computer.</li>
+</ul>
+</div>
+<div id="technical-details" class="section level2">
+<h2>Technical details</h2>
+<p>This section is for people who set up the connection by hand or
+support other users.</p>
+<p><strong>How it works.</strong> MVPapp’s analyses are R functions (see
+<code>vignette(&quot;scripting&quot;)</code>). An assistant reaches them in one of
+two ways: it runs R code itself, guided by MVPapp’s skill file (in a
+chat app, in the app’s own workspace), or it calls MVPapp’s tools
+through the <a href="https://modelcontextprotocol.io">Model Context
+Protocol</a> (MCP), served by R on your computer with
+<code>mvp_mcp_server()</code>. The tools (<code>mvp_load_model</code>,
+<code>mvp_simulate</code>, <code>mvp_compare</code>,
+<code>mvp_target</code>, <code>mvp_plot</code>,
+<code>mvp_open_in_app</code>, …) wrap the same functions; plots are
+returned to the assistant as images, and files are written to
+<code>output_dir</code>. No API key is needed for translating models:
+the assistant translates them itself with the app’s prompts (or your
+own, with <code>mvp_mcp_server(prompts_path = ...)</code>). The
+<code>mvp_guide</code> tool gives the assistant the skill’s advice.</p>
+<p><strong>Settings for your computer.</strong>
+<code>mvp_mcp_config()</code> prints them, with the full path to
+<code>Rscript</code>:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>MVPapp<span class="sc">::</span><span class="fu">mvp_mcp_config</span>(<span class="at">output_dir =</span> <span class="st">&quot;~/MVP-outputs&quot;</span>)                 <span class="co"># prints the settings</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>MVPapp<span class="sc">::</span><span class="fu">mvp_mcp_config</span>(<span class="at">output_dir =</span> <span class="st">&quot;~/MVP-outputs&quot;</span>, <span class="at">install =</span> <span class="cn">TRUE</span>) <span class="co"># adds them to Claude Desktop</span></span></code></pre></div>
+<p>For Claude Desktop the settings look like this
+(<code>claude_desktop_config.json</code>):</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="dt">&quot;mcpServers&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>    <span class="dt">&quot;mvpapp&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>      <span class="dt">&quot;command&quot;</span><span class="fu">:</span> <span class="st">&quot;Rscript&quot;</span><span class="fu">,</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>      <span class="dt">&quot;args&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;-e&quot;</span><span class="ot">,</span> <span class="st">&quot;MVPapp::mvp_mcp_server(output_dir = &#39;~/MVP-outputs&#39;)&quot;</span><span class="ot">]</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>and for Claude Code:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="ex">claude</span> mcp add mvpapp <span class="at">--</span> Rscript <span class="at">-e</span> <span class="st">&quot;MVPapp::mvp_mcp_server(output_dir = &#39;~/MVP-outputs&#39;)&quot;</span></span></code></pre></div>
+<p><strong>Other assistants.</strong> Any assistant that can start a
+local MCP server takes the same command and arguments, e.g. OpenAI Codex
+(<code>codex mcp add mvpapp -- Rscript -e &quot;MVPapp::mvp_mcp_server(output_dir = &#39;~/MVP-outputs&#39;)&quot;</code>)
+or Gemini CLI (<code>gemini mcp add mvpapp Rscript -e &quot;...&quot;</code>). On
+Windows, use the full path to <code>Rscript.exe</code>. Ask the
+assistant to read <code>mvp_guide</code> first.</p>
+<p><strong>The skill files.</strong> Assistants that run R code
+themselves can use the skill shipped with the package (the plugin and
+<code>mvpapp-skill.zip</code> include it):</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="co"># SKILL.md and its references/ folder; e.g. for Claude Code, as a personal skill:</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>src  <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">&quot;ai&quot;</span>, <span class="at">package =</span> <span class="st">&quot;MVPapp&quot;</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>dest <span class="ot">&lt;-</span> <span class="st">&quot;~/.claude/skills/mvpapp&quot;</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="cf">for</span> (f <span class="cf">in</span> <span class="fu">list.files</span>(src, <span class="at">recursive =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>  <span class="fu">dir.create</span>(<span class="fu">dirname</span>(<span class="fu">file.path</span>(dest, f)), <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>  <span class="fu">file.copy</span>(<span class="fu">file.path</span>(src, f), <span class="fu">file.path</span>(dest, f), <span class="at">overwrite =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>}</span></code></pre></div>
+<p>In a workspace without R, the skill’s installer
+(<code>claude-plugin/skills/mvpapp/scripts/install_mvpapp.sh</code> on
+GitHub) sets up R and MVPapp, also where CRAN cannot be reached.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

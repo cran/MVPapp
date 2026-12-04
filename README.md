@@ -9,6 +9,8 @@ earlier versions of MVPapp (\<= v0.3.3).</strong></span>
 
 <!-- badges: start -->
 
+[![CRAN
+status](https://www.r-pkg.org/badges/version/MVPapp)](https://CRAN.R-project.org/package=MVPapp)
 [![R-CMD-check](https://github.com/stevechoy/MVPapp/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/stevechoy/MVPapp/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
@@ -26,7 +28,9 @@ target="_blank">mrgsolve</a>
 - Automatic model translation into mrgsolve,
 <a href="https://github.com/nlmixr2/rxode2/" target="_blank">rxode2</a>,
 or <a href="https://www.iconplc.com/solutions/technologies/nonmem"
-target="_blank">NONMEM</a> code using generative AI  
+target="_blank">NONMEM</a> code using generative AI, either in the app
+with your own API key, or by asking an AI assistant (no API key
+needed)  
 - Flexible dosing regimens, supporting up to 5 independent dosing
 schedules per model  
 - Basic data exploration and data cleaning, and overlaying of data  
@@ -37,21 +41,38 @@ parameters
 - Automatic PK/PD metrics using a user-defined time range  
 - Variability assessment using external databases such as the
 <a href="https://wwwn.cdc.gov/nchs/nhanes/Default.aspx"
-target="_blank">NHANES</a>,
-<a href="https://www.who.int/toolkits/child-growth-standards/standards/weight-for-age"
+target="_blank">NHANES</a>, <a
+href="https://www.who.int/toolkits/child-growth-standards/standards/weight-for-age"
 target="_blank">WHO</a>, and
 <a href="https://www.cdc.gov/growthcharts/percentile_data_files.htm"
 target="_blank">CDC</a> virtual patients  
 - Custom covariate distributions to further assess variability  
 - Saving and restoring sessions, and off-the-shelf **100% reproducible
 code for all simulations** readily available  
+- **(\>=1.1.0)** Run MVP from an AI assistant in [plain
+language](https://stevechoy.github.io/MVPapp/articles/using-ai.html), no
+R installation required  
 
 **The goal of MVP is to support initial model development and facilitate
 internal discussions more efficiently.**
 
+## Ways to use MVP
+
+|  | What you need | Start here |
+|----|----|----|
+| **An AI assistant** | An AI chat app that can run code with internet access, no R needed; or R with an assistant that supports MCP (e.g. Claude Code, Codex, Antigravity) | [Using MVPapp with AI](https://stevechoy.github.io/MVPapp/articles/using-ai.html) |
+| **The app** | R and MVPapp | Follow the Installation and Getting Started tour below |
+| **R scripts** | R and MVPapp | [Scripting MVPapp](https://stevechoy.github.io/MVPapp/articles/scripting.html) |
+
 ## Installation
 
-`MVPapp` is not currently on CRAN. Install it via the `pak` R package:
+Install the released version of `MVPapp` from CRAN:
+
+``` r
+install.packages("MVPapp")
+```
+
+Or install the development version from GitHub via the `pak` R package:
 
 ``` r
 ## Install pak first if required
@@ -84,8 +105,8 @@ anything missing:
 shiny::runGitHub("MVPapp", username = "stevechoy", subdir = "inst/shiny", launch.browser = TRUE)
 ```
 
-Note that this runs the latest code on GitHub, which may include
-changes that are not yet in the CRAN release.
+Note that this runs the latest code on GitHub, which may include changes
+that are not yet in the CRAN release.
 
 ## Getting Started
 
@@ -343,7 +364,7 @@ live)!
     or use “None” to only change the number of subjects being simulated.
     - If the model code contains any of `AGE`, `WT`, `HT`, `BMI`, or
       `BSA` in its `$PARAM` section, its value will be **replaced** by
-      the subjects' value from the sampled database.  
+      the subjects’ value from the sampled database.  
     - Sampled demographics can be downloaded in the “Summary Statistics”
       sub-tab if the user wants to use this to perform their own
       simulations.  
@@ -367,7 +388,7 @@ live)!
         will be used (i.e. a 1:1 substitution). Otherwise, sampling
         *with* replacement will be used.  
       - Don’t forget to set the corresponding OMEGAs to 0 if you are
-        sampling EBEs from the dataset (see 'Assessing Variability'
+        sampling EBEs from the dataset (see ‘Assessing Variability’
         section below).  
       - Tip: you may use the “Data Input” page’s code editor to rename
         columns if required.  
@@ -441,6 +462,61 @@ workflow, allowing it to be easily QC’d. 
 
 ## Extended Features and Vignettes
 
+### Using MVP with AI
+
+AI assistants can run MVP for you from a plain-language request
+(referring it as *MVP* and *MVPapp* both work):
+
+> Use MVP to compare 200 mg once daily and 100 mg twice daily in 200
+> adults. What percentage of patients stay above 0.5 mg/L at the trough?
+
+> *(attach a paper)* Use MVP to translate the final model in this paper
+> into mrgsolve code and give me the .cpp file.
+
+> Use MVP to simulate the model from this paper with the dosing they
+> studied: *(paste its DOI or link)*
+
+The results come from MVP itself, with the assumptions the assistant
+made listed for you. Setup is simple:
+
+- **No R (an AI chat app with skills):** add the [MVPapp
+  skill](https://github.com/stevechoy/MVPapp/raw/master/claude-plugin/mvpapp-skill.zip)
+  once (in Claude: Customize \> Skills); the assistant installs and runs
+  MVP in its own workspace. The skill uses the open [Agent
+  Skills](https://agentskills.io) format; it needs an app that can run
+  code with internet access, and has been tested with Claude.
+
+- **R on your computer (Claude desktop or Claude Code):** install the
+  MVPapp plugin (marketplace `stevechoy/MVPapp`), which adds MVP’s MCP
+  server and guide. Results can be opened in the app.
+
+- **Other assistants that support MCP** (e.g. OpenAI Codex, Gemini CLI,
+  Cursor): run `MVPapp::mvp_mcp_server()`; `MVPapp::mvp_mcp_config()`
+  prints the settings. This needs the optional packages mcptools and
+  ellmer.
+
+- **No install usage (prompt-only):** in an AI chat that can run code
+  with internet access, you can also start a conversation by pasting
+  this paragraph before your request:
+
+  ``` text
+  Use MVP (the MVPapp R package) for this. First set it up: run "git clone --depth 1 https://github.com/stevechoy/MVPapp",
+  then "bash MVPapp/claude-plugin/skills/mvpapp/scripts/install_mvpapp.sh", and read
+  MVPapp/claude-plugin/skills/mvpapp/SKILL.md and the reference files it points to, and follow them.
+  ```
+
+See the article on [Using MVPapp with
+AI](https://stevechoy.github.io/MVPapp/articles/using-ai.html)
+(`vignette("using-ai", package = "MVPapp")`) for setup details and many
+more example requests.
+
+### Scripting MVPapp
+
+See the article on [Scripting
+MVPapp](https://stevechoy.github.io/MVPapp/articles/scripting.html)
+(`vignette("scripting", package = "MVPapp")`) to use the main features
+of MVP from R without the app.
+
 ### AI model translation
 
 Please see the article on [Automatic Model
@@ -448,7 +524,10 @@ Translation](https://stevechoy.github.io/MVPapp/articles/automatic-translation.h
 or access the vignette on this topic in R
 (`vignette("automatic-translation", package = "MVPapp")`) for a short
 guide on how to set up MVP to use generative AI models to translate any
-document into mrgsolve, rxode2, or NONMEM code.
+document into mrgsolve, rxode2, or NONMEM code. Without an API key, you
+can instead ask an AI assistant to translate a model with MVP’s own
+instructions and return a compiled `.cpp` file (see [Using MVP with
+AI](#using-mvp-with-ai)).
 
 ### Providing external models and changing default settings
 
@@ -466,7 +545,7 @@ or access the vignette on this topic in R
 (`vignette("data-exploration", package = "MVPapp")`) for a short guide
 on using MVP to perform quick EDA.
 
-### Deploy MVP (e.g. Posit Connect, shinyapps.io)
+### Deploy MVP (e.g. Posit Connect, shinyapps.io)
 
 `mvp_app()` takes the same arguments as `run_mvp()` but returns the app
 instead of launching it. To deploy MVP, install `MVPapp` and use an
@@ -477,11 +556,15 @@ MVPapp::mvp_app(authentication_code = "some_password")
 ```
 
 The deployment then records the installed `MVPapp` version like any
-other package dependency.
+other package dependency. The AI assistant routes (see [Using MVP with
+AI](#using-mvp-with-ai)) run MVP in the assistant’s workspace or on the
+user’s computer, not in a deployed app.
 
 ### Company branding
 
-For a company deployment, the title, colour, logo and favicon can be set at launch without editing any package files. All arguments are optional; the default (`NULL`) keeps the standard look.
+For a company deployment, the title, colour, logo and favicon can be set
+at launch without editing any package files. All arguments are optional;
+the default (`NULL`) keeps the standard look.
 
 ``` r
 MVPapp::mvp_app(
@@ -492,7 +575,10 @@ MVPapp::mvp_app(
 )
 ```
 
-Image files are read from where they are (they do not need to be inside the package) and a web URL also works. White or black text is chosen automatically for readability on `brand_color`; use `brand_text_color` to override it.
+Image files are read from where they are (they do not need to be inside
+the package) and a web URL also works. White or black text is chosen
+automatically for readability on `brand_color`; use `brand_text_color`
+to override it.
 
 ### Sources for patient databases
 

@@ -1,7 +1,7 @@
 Package: MVPapp
 Title: Interactive Platform for Pharmacometrics Model Visualization and
         Simulation
-Version: 1.0.0
+Version: 1.1.0
 Authors@R: c(
     person("Steve", "Choy", email = "steve.choy@outlook.com", role = c("aut", "cre", "cph")),
     person("Jin Gyu", "Kim", role = "aut"),
@@ -19,6 +19,7 @@ Description: An interactive 'shiny' application for exploring
 License: GPL (>= 3)
 URL: https://github.com/stevechoy/MVPapp,
         https://stevechoy.github.io/MVPapp/
+BugReports: https://github.com/stevechoy/MVPapp/issues
 Encoding: UTF-8
 Imports: bslib (>= 0.5.1), cowplot, data.table (>= 1.14.2), dplyr (>=
         1.1.0), DT, flextable (>= 0.6.10), ggplot2 (>= 3.4.4), grid,
@@ -28,9 +29,10 @@ Imports: bslib (>= 0.5.1), cowplot, data.table (>= 1.14.2), dplyr (>=
         0.61.1), shinycssloaders, shinydashboard (>= 0.7.2),
         shinyFiles, shinyjs (>= 1.0), shinythemes, shinyWidgets (>=
         0.8.0), stats, stringr, tidyr, tools, utils, zip
-Suggests: curl, ellmer (>= 0.4.0), GGally, httr2, knitr, mime, ncar,
-        NonCompart, nonmem2mrgsolve, nonmem2rx, pdftools, rmarkdown,
-        shinyalert, spelling, testthat (>= 3.0.0)
+Suggests: curl, ellmer (>= 0.4.0), GGally, httr2, jsonlite, knitr,
+        mcptools, mime, ncar, NonCompart, nonmem2mrgsolve, nonmem2rx,
+        pdftools, rmarkdown, rxode2, shinyalert, spelling, testthat (>=
+        3.0.0)
 Additional_repositories: https://stevechoy.r-universe.dev
 Depends: R (>= 4.1)
 LazyData: true
@@ -38,13 +40,15 @@ Collate: "utils-pipe.R" "utils.R" "ui_settings.R" "code_templates.R"
         "shiny_helpers.R" "plot_helpers.R" "data_utils.R"
         "plots_data.R" "simulation.R" "variability.R" "nca.R"
         "sensitivity.R" "llm.R" "session_state.R" "repro_bundle.R"
-        "run_mvp.R" "zzz.R" "data.R"
+        "run_mvp.R" "api_checks.R" "api.R" "api_plots.R" "api_data.R"
+        "fetch.R" "compare.R" "app_session.R" "translate.R" "mcp.R"
+        "zzz.R" "data.R"
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 Language: en-US
 Config/roxygen2/version: 8.0.0
 NeedsCompilation: no
-Packaged: 2026-10-29 01:34:47 UTC; magnu
+Packaged: 2026-12-04 01:44:42 UTC; magnu
 Author: Steve Choy [aut, cre, cph],
   Jin Gyu Kim [aut],
   Matthew Fidler [ctb],
@@ -52,4 +56,4 @@ Author: Steve Choy [aut, cre, cph],
     run_mvp() is adapted)
 Maintainer: Steve Choy <steve.choy@outlook.com>
 Repository: CRAN
-Date/Publication: 2026-11-13 22:50:08 UTC
+Date/Publication: 2026-12-04 03:22:14 UTC

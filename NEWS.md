@@ -1,6 +1,25 @@
+# MVPapp 1.1.0
+
+## New features
+
+* **AI assistant support.** Ask an AI assistant to run MVP in plain language (MVP and MVPapp both work), with or without R installed. See `vignette("using-ai", package = "MVPapp")`.
+  * MCP server: `mvp_mcp_server()` gives assistants that support MCP (e.g. Claude, OpenAI Codex, Gemini CLI) MVP's tools for simulations, comparisons, target attainment, sensitivity analyses, datasets, NCA, plots and reproducible bundles, and for opening results in the app (#85).
+  * No R needed: a skill (`claude-plugin/mvpapp-skill.zip`, in the open Agent Skills format) or a one-paragraph prompt sets up MVP in the assistant's own workspace. A Claude plugin adds the MCP server and the skill in one step (#86).
+  * Model translation without an API key: a paper, NONMEM run or model description attached to the chat is translated with the app's own prompts into mrgsolve code (compiled and checked in MVP), NONMEM or rxode2 code (`mvp_translation_prompt()`) (#87).
+  * Models from publications: `mvp_fetch_paper()` downloads an open-access paper and its supplementary model files from a DOI or link (#88).
+* **Scripting interface.** Run MVP's analyses from R code without the app, using the app's own code so results match: `mvp_model()`, `mvp_simulate()`, `mvp_plot()`, `mvp_compare()`, `mvp_target()`, `mvp_sensitivity()`, `mvp_batch()`, `mvp_exposures()`, `mvp_data()`, `mvp_nca()`, `mvp_bundle()` and more. `mvp_open_in_app()` opens scripted simulations in the app. See `vignette("scripting", package = "MVPapp")` (#84).
+
+## Improvements and bug fixes
+
+* Variability page: a "Reset" button restores the model's own OMEGA and SIGMA, and edited values are no longer reset when a parameter changes (#44).
+* Compiled models are unloaded when they are replaced, so long-running servers no longer reach R's limit on loaded DLLs (#80), and an AI translation compiles the model once (#66).
+* The batch-run "out of date" warning covers more settings (#81), and dosing events for the reproducible bundle are stored per session (#43).
+* AI translation no longer fixes model names, which go out of date within months: by default each provider's current default model is used (as chosen by 'ellmer', and named in the app), and a model can also be set with an R option (`MVPapp.model_anthropic`, ...) or an environment variable (`MVPAPP_MODEL_ANTHROPIC`, ...). The temperature is only sent when set, and a request whose temperature the model rejects is sent again without it.
+* Fixed the correlation plot with GGally 2.2.1, and session restore of parameters and covariates on tabs not yet opened.
+
 # MVPapp 1.0.0
 
-First release prepared for CRAN.
+First CRAN release.
 
 ## Breaking changes
 

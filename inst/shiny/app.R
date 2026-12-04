@@ -2080,12 +2080,17 @@ ui <- shiny::navbarPage(
                                        shinydashboard::box(width = 12,
                                                            title = tags$span("Variability Matrix", help_popover("Variability Matrix", bspop_varmat, placement = "right")),
                                                            status = 'primary', solidHeader = TRUE, collapsible = TRUE,
-                                                           column(width = 7,
+                                                           column(width = 5,
                                                                   tags$div(h5('OMEGA (Between-Subject Variability):', style = "font-weight: bold;"))
                                                            ),
-                                                           column(width = 5,
-                                                                  actionButton('iiv_action_model_1', label = htmltools::HTML('<i class="fa fa-spin fa-refresh"></i> Update Model 1'),
-                                                                               class = 'pull-right'),
+                                                           column(width = 7,
+                                                                  tags$div(
+                                                                    style = "display: flex; justify-content: flex-end; gap: 20px;", # Align to the right and add spacing
+                                                                    shinyBS::bsButton('reset_iiv_model_1', 'Reset', style = 'default', icon = icon("arrow-rotate-right")),
+                                                                    actionButton('iiv_action_model_1', label = htmltools::HTML('<i class="fa fa-spin fa-refresh"></i> Update Model 1'),
+                                                                                 class = 'pull-right')
+                                                                  ),
+                                                                  shinyBS::bsPopover('reset_iiv_model_1', 'Reset Matrices', content = bspop_reset_matrices, placement = "bottom", trigger = "hover"),
                                                                   shinyBS::bsPopover('iiv_action_model_1', 'Update Model 1' , content = bspop_update_model, placement = "bottom", trigger = "hover")
                                                            ),
                                                            column(width = 12,
@@ -2227,12 +2232,17 @@ ui <- shiny::navbarPage(
                                        shinydashboard::box(width = 12,
                                                            title = tags$span("Variability Matrix", help_popover("Variability Matrix", bspop_varmat, placement = "right")),
                                                            status = 'primary', solidHeader = TRUE, collapsible = TRUE,
-                                                           column(width = 7,
+                                                           column(width = 5,
                                                                   tags$div(h5('OMEGA (Between-Subject Variability):', style = "font-weight: bold;"))
                                                            ),
-                                                           column(width = 5,
-                                                                  actionButton('iiv_action_model_2', label = htmltools::HTML('<i class="fa fa-spin fa-refresh"></i> Update Model 2'),
-                                                                               class = 'pull-right'),
+                                                           column(width = 7,
+                                                                  tags$div(
+                                                                    style = "display: flex; justify-content: flex-end; gap: 20px;", # Align to the right and add spacing
+                                                                    shinyBS::bsButton('reset_iiv_model_2', 'Reset', style = 'default', icon = icon("arrow-rotate-right")),
+                                                                    actionButton('iiv_action_model_2', label = htmltools::HTML('<i class="fa fa-spin fa-refresh"></i> Update Model 2'),
+                                                                                 class = 'pull-right')
+                                                                  ),
+                                                                  shinyBS::bsPopover('reset_iiv_model_2', 'Reset Matrices', content = bspop_reset_matrices, placement = "bottom", trigger = "hover"),
                                                                   shinyBS::bsPopover('iiv_action_model_2', 'Update Model 2' , content = bspop_update_model, placement = "bottom", trigger = "hover")
                                                            ),
                                                            column(width = 12,
@@ -2485,64 +2495,8 @@ ui <- shiny::navbarPage(
                                
            ),
            shinydashboard::box(width = 12,
-                               title = 'Changelog', status = 'primary', solidHeader = TRUE, collapsible = TRUE, collapsed = TRUE,
-                               p('Please visit the ', a(href = "https://github.com/stevechoy/MVPapp/releases", "Github release page", target = "_blank"), ' for more information.'),
-                               htmltools::br(),
-                               p('v1.0.0 (2026-10-17) - CRAN release with simpler launching, minor bug fixes and fewer package dependencies.'),
-                               p('v0.4.7 (2026-10-03) - Correcting tooltips in boxes not being shown in some versions of bslib.'),
-                               p('v0.4.6 (2026-10-01) - Supports server-side data upload. Improved standalone .zip file documentation and minor bug fixes.'),
-                               p('v0.4.5 (2026-09-26) - Download Model button reworked to provide a standalone .zip file bundle allowing full reproducibility of simulations.'),
-                               p('v0.4.4 (2026-09-19) - Change from baseline automatic derivation support. All simulation outputs are NONMEM-ready with dosing info included. Minor bug fixes and QoL changes.'),
-                               p('v0.4.3 (2026-08-13) - Support for using uploaded datasets to provide covariate distributions when simulating with variability. Minor bug fixes.'),
-                               p('v0.4.2 (2026-08-03) - Fixing support for frontier thinking models and updating LLM default models.'),
-                               p('v0.4.1 (2026-03-15) - Supporting nonmem2mrgsolve and nonmem2rx for deterministic translation from NONMEM.'),
-                               p('v0.4.0 (2026-03-11) - Experimental feature of parsing external files to generate mrgsolve model code. Save and restore session support. Performance improvements.'),
-                               p('v0.3.5 (2026-02-04) - Dose info now displays correctly for all doses in Individual Plots'),
-                               p('v0.3.4 (2025-12-02) - Covariate histograms feature in Data Exploration.'),
-                               p('v0.3.3 (2025-07-31) - NHANES updated to include 2021-2023. BMI filter for external databases. Minor bug fixes.'),
-                               p('v0.3.2 (2025-06-13) - Added spider plots sub-tab for batch runs.'),
-                               p('v0.3.1 (2025-06-11) - Weight-based dosing now apply for batch runs and variability plots.'),
-                               p('v0.3.0 (2025-06-10) - Parameter Sensitivity Analysis - Batch Runs (i.e. Tornado Plots). Fix slowness of plots when switching models with differing sample times. General improvements.'),
-                               p('v0.2.19 (2025-06-03) - Prevent bad parameter values from crashing the app. Re-worked median line bins to be based on quantiles. Bug fixes for box plot count labels. Better handling of NAs for Quantize X-axis. Built-in data filtering option to distinct by ID. More QoL options for NCA (safeguards and rounding). Minor re-factoring and QoL updates.'),
-                               p('v0.2.18 (2025-04-21) - Tooltips for Select Time Intervals. Safeguards for too many samples. Bugfixes and improvements for NCA. Sorting option and flagging outliers option for individual plots. New template model (parallel zero/first-order absorption).'),
-                               p('v0.2.17 (2025-03-13) - Quantized plots in Data Page. More template models (QE, MM TMDD) and minor corrections to existing models. More tooltips. Minor bugfixes.'),
-                               p('v0.2.16 (2025-03-04) - Insert delay for some inputs to avoid re-performing computations as frequently.'),
-                               p('v0.2.15 (2025-02-26) - Minor bugfix to properly display log y-axis with same scale when dosing info is displayed for Individual Plots. Filter per column in Data Page.'),
-                               p('v0.2.14 (2025-02-07) - Exposure box plots for Variability plots. Minor updates to tooltips. Minor bugfixes.'),
-                               p('v0.2.13 (2025-02-04) - Expanded features for Individual Plots on Data Input page - dosing info, scaling, and LLOQ. Minor bugfixes for General Plot and Individual Plots.'),
-                               p('v0.2.12 (2025-01-03) - Mean value display for Variability Plot. Allows minimum total doses to be 0. Individual Plots for Datasets. Multiple facets for General Plot. Progress bars for long computations.'),
-                               p('v0.2.11 (2024-12-04) - Support for uploading tab-delimited .txt files on Data Upload (also option to automatically create ID column). Uses dose column instead of manually entering dose amount for NCA. NCA unit and report bugfixes. Download Options now support non-interactive plots.'),
-                               p('v0.2.10 (2024-11-27) - Support for mrgsolve v1.5.2. Fixed some typos. Minor QoL improvements to selectizeInputs to sort alphabetically. Interactive plot toggle for Sim and Data page. Less strict dataset requirements for Data Exploration plots. Boxplot functionality for Data Exploration - Plot Output.'),
-                               p('v0.2.9 (2024-10-20) - Smoother, linear regression, and facet options for Data Page Plot Output. Consistently include dates for all downloadable files. Bugfix to disallow PSA plots when previous model fails to compile. Bugfix for Median Line binning.'),
-                               p('v0.2.8 (2024-10-12) - More template models (1 CMT lag time). Increasing default decimal places (3 -> 5) for variability quantiles. Bugfix for WT-based dosing to propagate correctly to PSA models when WT is a parameter. Supports $PRED syntax. Using recover = TRUE in mcode by default to output more helpful error messages when mrgsolve does not compile.'),
-                               p('v0.2.7 (2024-09-30) - Re-factoring for package. Minor bugfixes and optimizations.'),
-                               p('v0.2.6 (2024-09-12) - More informative error messages when non-NONMEM formatted data is being uploaded. NCA support in Data Input tab (experimental). More tooltips. Minor bugfixes.'),
-                               p('v0.2.5 (2024-08-15) - Split demographics tables by Sex in Variability tab.'),
-                               p('v0.2.4 (2024-08-06) - Support for mrgsolve v1.5.1 (download model code with the mwrite_cpp() function).'),
-                               p('v0.2.3 (2024-07-12) - Smarter automatic handling of common x-axis time scales.'),
-                               p('v0.2.2 (2024-07-10) - UI improvements. Option to disable interactive plots to improve performance in Variability tab. Automatic detection when modeling rate or duration.'),
-                               p('v0.2.1 (2024-07-02) - Minor performance improvements when drawing from databases for Variability simulations. Minor tooltip changes. Supports .cpp file uploads for models.'),
-                               p('v0.2.0 (2024-06-06) - Support simulation of custom covariates distributions (up to 3 covariates) for demographics in the Variability tab. Minor cosmetic changes. Corrected code for PK with sequential zero and first-order absorption model.'),
-                               p('v0.1.19 (2024-05-14) - New Template models (PK with sequential zero and first-order absorption, TTE models for weibull and log-logistic). Rounding options for parameter sensitivity analysis metrics. Minor label changes.'),
-                               p('v0.1.18 (2024-04-24) - Minor label changes. Transpose option for Summary Statistics data table. Bugfix to include Model 2 data when downloading simulated data. Log-axis extension before scientific notation is used.'),
-                               p('v0.1.17 (2024-02-26) - Support for evtools plugin (mrgsolve v1.4.1). Fixed range labels for Model 2 in Variability Tab to be consistent with Model 1.'),
-                               p('v0.1.16 (2024-01-11) - Allows filtering of CMT for Data Input -> Plot Output -> Data Exploration.'),
-                               p('v0.1.15 (2024-01-08) - Minor label changes and bug fixes. Sampling points [dataset] option for Variability simulations. More safety checks for custom sampling. Bugfix in Data Exploration to enable newly created column names to be searchable in Plots. Plot titles for simulation plots.'),
-                               p('v0.1.14 (2023-12-04) - Support modeling of rate ("R_xxx"). Minor refactoring and renaming of models and labels. Removed watermark for public release.'),
-                               p('v0.1.13 (2023-11-22) - Median line can now be colored by a y-variable for the Data and Simulation page. Minor bugfixes.'),
-                               p('v0.1.12 (2023-11-16) - Minor template model code changes, text changes, and UI adjustments. Safeguard for high number of subjects. QoL error notifications. Safeguard for dataset inputs.'),
-                               p('v0.1.11 (2023-10-30) - Color scheme change.'),
-                               p('v0.1.10 (2023-10-04) - App-wide authentication mode support. Console bug fixes before any model is run (R4).'),
-                               p('v0.1.9  (2023-09-29) - Fixed a bug where multiple concurrent users would crash due to shared global mrgsolve object names. R4 compatibility check.'),
-                               p('v0.1.8  (2023-09-11) - Weight-based dosing is now supported, and testing automatic tick sizes for Time in weeks. Minor text changes.'),
-                               p('v0.1.7  (2023-09-07) - Password input available to unlock hidden models (with disclaimer), minor text changes and re-factoring.'),
-                               p('v0.1.6  (2023-08-25) - Deprecated css format script, more info on databases script, cleaning up functions, minor text changes.'),
-                               p('v0.1.5  (2023-08-24) - Minor text changes, layout changes, code-refactoring, and threshold calculation in Variability tab.'),
-                               p('v0.1.4  (2023-08-18) - Model 1 / Model 2 variability can now be displayed together in the same plot.'),
-                               p('v0.1.3  (2023-08-17) - Supporting external patient databases (beta), dataset filtering bugfixes.'),
-                               p('v0.1.2  (2023-08-15) - Minor clean up in text and functions, more tooltips, and bug fixes in example models.'),
-                               p('v0.1.1  (2023-08-14) - Variability Tab implemented (beta).'),
-                               p('v0.1.0  (2023-08-09) - Stable release with model comparison and console messages.')
+                               title = 'Changelog', status = 'primary', solidHeader = TRUE,
+                               p('For the changes in each version, see the ', a(href = "https://github.com/stevechoy/MVPapp/releases", "GitHub releases page", target = "_blank", .noWS = "after"), '.')
            )
   ),                  # end of tabPanel
   footer = useShinydashboardMVP() # shinydashboard dependencies (box(), infoBox(), ...)
@@ -2553,8 +2507,17 @@ ui <- shiny::navbarPage(
 server <- function(input, output, session) {
   
   # Dosing events of each model's latest simulation, for the bundle download.
-  # Kept per session: MVPapp:::.mvp_state is shared by every session in the process.
+  # Kept per session (not in package state, which every session in the process shares)
   session_events <- new.env(parent = emptyenv())
+  
+  # Shared libraries of the models this session compiled, by slot (#80). Every compile
+  # has a unique model name and so loads a new library; the one it replaces is unloaded,
+  # and all of them when the session ends, so a long-running server does not reach R's
+  # limit on loaded DLLs. (mrgsolve reloads a library if an older model object is used.)
+  session_model_dlls <- new.env(parent = emptyenv())
+  observeEvent(inputted_model_1(), track_model_dll(session_model_dlls, "model_1", inputted_model_1()), label = "track_model_dll_1")
+  observeEvent(inputted_model_2(), track_model_dll(session_model_dlls, "model_2", inputted_model_2()), label = "track_model_dll_2")
+  session$onSessionEnded(function() unload_session_dlls(session_model_dlls))
   
   ### Interactive plotly plots incompatibility check
   observe({
@@ -2663,6 +2626,21 @@ server <- function(input, output, session) {
   }
   observeEvent(input$upload_session,         load_session_file(input$upload_session$datapath))
   observeEvent(input$upload_session_model_2, load_session_file(input$upload_session_model_2$datapath))
+  
+  # A session file given at launch (run_mvp(session_file = ...), e.g. from mvp_open_in_app()):
+  # loaded once the page is ready, on the Simulation page
+  if (is.character(session_file) && length(session_file) == 1 && !is.na(session_file) && nzchar(session_file)) {
+    session$onFlushed(function() {
+      shinyjs::delay(1000, {
+        updateNavbarPage(session, "main_nav", selected = "Simulation")
+        if (file.exists(session_file)) {
+          load_session_file(session_file)
+        } else {
+          showNotification(paste0("Session file not found: ", session_file), type = "error", duration = 10)
+        }
+      })
+    }, once = TRUE)
+  }
   
   # Fires once model_1_checkpoint$sim_generated_model_1 flips to TRUE, and set to low priority
   observeEvent(c(model_1_checkpoint$sim_generated_model_1, model_2_checkpoint$sim_generated_model_2), {
@@ -2872,63 +2850,20 @@ server <- function(input, output, session) {
   # Data after checkBoxed:
   ## built_in_filtered_data() ----
   built_in_filtered_data <- reactive({
-    tmp <- uploaded_data()
-
-    # Rename on the plain names vector first: dplyr::rename_all() refuses to
-    # create duplicate names (e.g. "dv" and "DV", or "#ID" and "ID"), so the
-    # duplicate check has to run after these renames, not before.
-    col_names <- names(tmp)
-    if(input$change_all_to_upper) {
-      col_names <- toupper(col_names)
+    tmp <- apply_data_options(uploaded_data(),
+                              upper_names  = input$change_all_to_upper,
+                              remove_pound = input$remove_pound_sign,
+                              evid_filter  = input$EVID_filter,
+                              blq_filter   = input$BLQ_filter,
+                              create_cmt   = input$create_cmt_col,
+                              create_id    = input$create_id_col,
+                              create_time  = input$create_time_col,
+                              all_numeric  = input$turn_all_numeric)
+    dups <- attr(tmp, "renamed_duplicates")
+    attr(tmp, "renamed_duplicates") <- NULL
+    if (length(dups)) {
+      shiny::showNotification(paste0("WARNING: These column names are duplicated and will be renamed: ", paste(dups, collapse = " ")), type = "warning", duration = 10)
     }
-    if(input$remove_pound_sign) {
-      col_names <- gsub("[#@]", "", col_names)
-    }
-
-    if(any(duplicated(col_names))) {
-
-      # Find the duplicate column names
-      dup_cols <- which(duplicated(col_names) | duplicated(col_names, fromLast = TRUE))
-
-      shiny::showNotification(paste0("WARNING: These column names are duplicated and will be renamed: ", paste(unique(col_names[dup_cols]), collapse = " ")), type = "warning", duration = 10)
-      # The first occurrence keeps its name (so e.g. ID and DV still exist);
-      # later ones get a suffix: DV, DV_1, ID, ID_1
-      col_names <- make.unique(col_names, sep = "_")
-    }
-
-    # Update the column names in the dataframe
-    names(tmp) <- col_names
-
-    if (input$EVID_filter) {
-      if ('EVID' %in% names(tmp)) {
-        tmp <- tmp %>% dplyr::filter(EVID < 1)
-      }
-    }
-    
-    if (input$BLQ_filter) {
-      if('BLQ' %in% names(tmp)) {
-        tmp <- tmp %>% dplyr::filter(BLQ < 1)
-      }
-    }
-    
-    if(input$create_cmt_col) {
-      if(!('CMT' %in% names(tmp))) {
-        tmp <- tmp %>% dplyr::mutate(CMT = 2)
-      }
-    }
-    
-    if (input$create_id_col) {
-      tmp <- search_id_col(tmp, names_of_id_cols = c("SUBJIDN", "SUBJID", "USUBJID", "PTNO"))
-    }
-    
-    if (input$create_time_col) {
-      tmp <- search_time_col(tmp, names_of_time_cols = c("TAFD", "TSFD", "ATFD", "ATSD"))
-    }
-    
-    if (input$turn_all_numeric) {
-      tmp <- as.data.frame(lapply(tmp, function(x) as.numeric(as.character(x))))
-    }
-    
     return(tmp)
   }, label = 'built_in_filtered_data')
   
@@ -3065,46 +3000,15 @@ server <- function(input, output, session) {
       }
       
       if(input$CFB_from_DV) {
-        if(all(c("ID", "CMT", "DV") %in% names(nonmem_dataset))) {
-          dv <- suppressWarnings(as.numeric(nonmem_dataset$DV))   # handles "." -> NA
-          
-          # Use EVID == 0 only if the column exists; otherwise treat every row as eligible
-          obs <- if ("EVID" %in% names(nonmem_dataset)) {
-            !is.na(nonmem_dataset$EVID) & nonmem_dataset$EVID == 0
-          } else {
-            rep(TRUE, nrow(nonmem_dataset))
-          }
-          
-          # Baseline per ID/CMT: first non-missing DV among eligible rows, more performant, fully vectorised
-          key   <- paste(nonmem_dataset$ID, nonmem_dataset$CMT, sep = "\r")
-          ok    <- obs & !is.na(dv)
-          first <- which(ok)[!duplicated(key[ok])]    # row index of first eligible record per group
-          bl    <- dv[first][match(key, key[first])]  # NA where a group has no eligible record
-          
-          nonmem_dataset$DV_CFB    <- ifelse(obs, dv - bl, NA_real_)
-          nonmem_dataset$DV_CFBPCT <- ifelse(obs & !is.na(bl) & bl != 0,
-                                             100 * (dv - bl) / bl, NA_real_)
-          
-          # Move DV_CFB and DV_CFBPCT directly after DV
-          new_cols <- c("DV_CFB", "DV_CFBPCT")
-          other    <- setdiff(names(nonmem_dataset), new_cols)
-          dv_pos   <- match("DV", other)
-          new_order <- c(other[seq_len(dv_pos)], new_cols, other[-seq_len(dv_pos)])
-          
-          if (data.table::is.data.table(nonmem_dataset)) {
-            data.table::setcolorder(nonmem_dataset, new_order)
-          } else {
-            nonmem_dataset <- nonmem_dataset[, new_order, drop = FALSE]
-          }
-          
-          if("EVID" %in% names(nonmem_dataset)) {
-            shiny::showNotification(paste0("Absolute and % CFB columns (DV_CFB and DV_CFBPCT) have been created using the first EVID == 0 value from the DV column, per ID and CMT."), type = "message", duration = 15)  
-          } else {
-            shiny::showNotification(paste0("Absolute and % CFB columns (DV_CFB and DV_CFBPCT) have been created using the first value from the DV column, per ID and CMT."), type = "message", duration = 15)  
-          }
-          
+        nonmem_dataset <- add_cfb_columns(nonmem_dataset)
+        cfb <- attr(nonmem_dataset, "cfb")
+        attr(nonmem_dataset, "cfb") <- NULL
+        if (cfb == "evid") {
+          shiny::showNotification(paste0("Absolute and % CFB columns (DV_CFB and DV_CFBPCT) have been created using the first EVID == 0 value from the DV column, per ID and CMT."), type = "message", duration = 15)
+        } else if (cfb == "all") {
+          shiny::showNotification(paste0("Absolute and % CFB columns (DV_CFB and DV_CFBPCT) have been created using the first value from the DV column, per ID and CMT."), type = "message", duration = 15)
         } else {
-          shiny::showNotification(paste0("WARNING: CFB columns not created: ID, CMT and DV columns must all be present."), type = "warning", duration = 10)  
+          shiny::showNotification(paste0("WARNING: CFB columns not created: ID, CMT and DV columns must all be present."), type = "warning", duration = 10)
         }
       }
       
@@ -3479,7 +3383,7 @@ server <- function(input, output, session) {
       data.table::fwrite(data_summary_stats(), file, quote = "auto", row.names = FALSE)
     })
   
-  ## UI: output$descriptive_stats ----
+  ## stat_table() (individual NCA results) ----
   stat_table <- reactive({
     shiny::req(nmdataset_for_plot())
     if (nca_packages_available) {
@@ -3617,21 +3521,6 @@ server <- function(input, output, session) {
     })
     
     fluidRow(list_of_nca)
-  })
-  
-  output$descriptive_stats <- DT::renderDataTable({
-    shiny::req(nmdataset_for_plot())
-    if (show_debugging_msg) {
-      message('Creating descriptive_stats')
-    }
-    
-    DT::datatable(stat_table(),
-                  rownames = FALSE,
-                  options = list(
-                    initComplete = DT::JS(
-                      "function(settings, json) {",
-                      paste0("$(this.api().table().header()).css({'background-color': '", dt_header_bg, "', 'color': '", dt_header_fg, "'});"),
-                      "}")))
   })
   
   output$download_descriptive_stats <- downloadHandler(
@@ -4084,6 +3973,10 @@ server <- function(input, output, session) {
   
   mcode_texta_model_1 <- paste0("\nmodel_object <- mrgsolve::mcode('Model-1-") # Insert random number as part of name for every new model to avoid global object namespace clash
   mcode_texta_model_2 <- paste0("\nmodel_object <- mrgsolve::mcode('Model-2-")
+  # AI translations: mcode_cache() reuses the model built by the test compile when Generate
+  # is pressed with the same code (same name and code), instead of compiling it again (#66)
+  mcode_cache_texta_model_1 <- paste0("\nmodel_object <- mrgsolve::mcode_cache('Model-1-")
+  mcode_cache_texta_model_2 <- paste0("\nmodel_object <- mrgsolve::mcode_cache('Model-2-")
   mcode_textb <- paste0("', model_code, recover = TRUE)")
   
   ## Outline ----
@@ -4229,53 +4122,7 @@ server <- function(input, output, session) {
   
   output$model_name_ui_model_1 <- renderUI({
     shiny::req(input$llm_model_1) # use the live modal input, not the saved reactive
-    
-    if (input$llm_model_1 == "Gemini") {
-      textInput('model_gemini_model_1',
-                label = "Model (Gemini)",
-                value = llm_settings_model_1$model_gemini
-      )      
-    } else if (input$llm_model_1 == "Claude") {
-      textInput('model_anthropic_model_1',
-                label = "Model (Claude)",
-                value = llm_settings_model_1$model_anthropic
-      )     
-    } else if (input$llm_model_1 == "OpenAI") {
-      textInput('model_openai_model_1',
-                label = "Model (OpenAI)",
-                value = llm_settings_model_1$model_openai
-      )     
-    } else if (input$llm_model_1 == "OpenRouter") {
-      textInput('model_openrouter_model_1',
-                label = "Model (OpenRouter)",
-                value = llm_settings_model_1$model_openrouter
-      )
-    } else if (input$llm_model_1 == "OpenAI-Compatible") {
-      textInput('model_openai_compatible_model_1',
-                label = "Model (OpenAI-Compatible)",
-                value = llm_settings_model_1$model_openai_compatible
-      )
-    } else if (input$llm_model_1 == "Azure OpenAI") {
-      textInput('model_azure_model_1',
-                label = "Model (Azure)",
-                value = llm_settings_model_1$model_azure
-      )      
-    } else if (input$llm_model_1 == "AWS Bedrock") {
-      textInput('model_aws_model_1',
-                label = "Model (AWS Bedrock)",
-                value = llm_settings_model_1$model_aws
-      )
-    } else if (input$llm_model_1 == "DeepSeek") {
-      textInput('model_deepseek_model_1',
-                label = "Model (DeepSeek)",
-                value = llm_settings_model_1$model_deepseek
-      )
-    } else if (input$llm_model_1 == "Test Provider" | input$llm_model_1 == "Apollo") {
-      textInput('model_apollo_model_1',
-                label = "Model (Apollo)",
-                value = llm_settings_model_1$model_apollo
-      )
-    }
+    llm_model_input(input$llm_model_1, llm_settings_model_1, "_model_1") # blank: provider's default model
   })
   
   output$api_upload_ui_model_1 <- renderUI({
@@ -4317,12 +4164,12 @@ server <- function(input, output, session) {
     shiny::req(input$llm_model_1) # use the live modal input, not the saved reactive
     
     if (!(input$llm_model_1 %in% dify_services)) {
-      sliderInput('temperature_model_1',
-                  label = llm_temp_label,
-                  value = llm_settings_model_1$temperature,
-                  min = 0,
-                  max = 1,
-                  step = 0.1
+      numericInput('temperature_model_1',
+                   label = llm_temp_label,
+                   value = blank_if_unset(llm_settings_model_1$temperature), # blank: not sent
+                   min = 0,
+                   max = 1,
+                   step = 0.1
       )
     }    
   })
@@ -4482,16 +4329,16 @@ server <- function(input, output, session) {
     updateTextInput(session, "api_chat_model_1",                    value = default_llm_settings$api_chat)
     updateTextInput(session, "user_id_model_1",                     value = default_llm_settings$user_id)
     updateCheckboxInput(session, "reuse_context_model_1",           value = default_llm_settings$reuse_context)
-    updateTextInput(session, "model_gemini_model_1",                value = default_llm_settings$model_gemini)
-    updateTextInput(session, "model_openai_model_1",                value = default_llm_settings$model_openai)
-    updateTextInput(session, "model_anthropic_model_1",             value = default_llm_settings$model_anthropic)
-    updateTextInput(session, "model_openrouter_model_1",            value = default_llm_settings$model_openrouter)
-    updateTextInput(session, "model_openai_compatible_model_1",     value = default_llm_settings$model_openai_compatible)
-    updateTextInput(session, "model_deepseek_model_1",              value = default_llm_settings$model_deepseek)
-    updateTextInput(session, "model_apollo_model_1",                value = default_llm_settings$model_apollo)
-    updateTextInput(session, "model_azure_model_1",                 value = default_llm_settings$model_azure)
-    updateTextInput(session, "model_aws_model_1",                   value = default_llm_settings$model_aws)
-    updateSliderInput(session, "temperature_model_1",               value = default_llm_settings$temperature)
+    updateTextInput(session, "model_gemini_model_1",                value = blank_if_unset(default_llm_settings$model_gemini))
+    updateTextInput(session, "model_openai_model_1",                value = blank_if_unset(default_llm_settings$model_openai))
+    updateTextInput(session, "model_anthropic_model_1",             value = blank_if_unset(default_llm_settings$model_anthropic))
+    updateTextInput(session, "model_openrouter_model_1",            value = blank_if_unset(default_llm_settings$model_openrouter))
+    updateTextInput(session, "model_openai_compatible_model_1",     value = blank_if_unset(default_llm_settings$model_openai_compatible))
+    updateTextInput(session, "model_deepseek_model_1",              value = blank_if_unset(default_llm_settings$model_deepseek))
+    updateTextInput(session, "model_apollo_model_1",                value = blank_if_unset(default_llm_settings$model_apollo))
+    updateTextInput(session, "model_azure_model_1",                 value = blank_if_unset(default_llm_settings$model_azure))
+    updateTextInput(session, "model_aws_model_1",                   value = blank_if_unset(default_llm_settings$model_aws))
+    updateNumericInput(session, "temperature_model_1",               value = blank_if_unset(default_llm_settings$temperature))
     updateNumericInput(session, "llm_seed_model_1",                 value = default_llm_settings$llm_seed)
     updateCheckboxInput(session, "nonmem2mrgsolve_model_1",         value = default_llm_settings$nonmem2mrgsolve)
     updateCheckboxInput(session, "nonmem2rx_model_1",               value = default_llm_settings$nonmem2rx)
@@ -4542,16 +4389,16 @@ server <- function(input, output, session) {
     }
     updateTextInput(session, "user_id_model_1",                     value = llm_settings_model_1$user_id)
     updateCheckboxInput(session, "reuse_context_model_1",           value = llm_settings_model_1$reuse_context)
-    updateTextInput(session, "model_gemini_model_1",                value = llm_settings_model_1$model_gemini)
-    updateTextInput(session, "model_openai_model_1",                value = llm_settings_model_1$model_openai)
-    updateTextInput(session, "model_anthropic_model_1",             value = llm_settings_model_1$model_anthropic)
-    updateTextInput(session, "model_openrouter_model_1",            value = llm_settings_model_1$model_openrouter)
-    updateTextInput(session, "model_openai_compatible_model_1",     value = llm_settings_model_1$model_openai_compatible)
-    updateTextInput(session, "model_deepseek_model_1",              value = llm_settings_model_1$model_deepseek)
-    updateTextInput(session, "model_apollo_model_1",                value = llm_settings_model_1$model_apollo)
-    updateTextInput(session, "model_azure_model_1",                 value = llm_settings_model_1$model_azure)
-    updateTextInput(session, "model_aws_model_1",                   value = llm_settings_model_1$model_aws)
-    updateSliderInput(session, "temperature_model_1",               value = llm_settings_model_1$temperature)
+    updateTextInput(session, "model_gemini_model_1",                value = blank_if_unset(llm_settings_model_1$model_gemini))
+    updateTextInput(session, "model_openai_model_1",                value = blank_if_unset(llm_settings_model_1$model_openai))
+    updateTextInput(session, "model_anthropic_model_1",             value = blank_if_unset(llm_settings_model_1$model_anthropic))
+    updateTextInput(session, "model_openrouter_model_1",            value = blank_if_unset(llm_settings_model_1$model_openrouter))
+    updateTextInput(session, "model_openai_compatible_model_1",     value = blank_if_unset(llm_settings_model_1$model_openai_compatible))
+    updateTextInput(session, "model_deepseek_model_1",              value = blank_if_unset(llm_settings_model_1$model_deepseek))
+    updateTextInput(session, "model_apollo_model_1",                value = blank_if_unset(llm_settings_model_1$model_apollo))
+    updateTextInput(session, "model_azure_model_1",                 value = blank_if_unset(llm_settings_model_1$model_azure))
+    updateTextInput(session, "model_aws_model_1",                   value = blank_if_unset(llm_settings_model_1$model_aws))
+    updateNumericInput(session, "temperature_model_1",               value = blank_if_unset(llm_settings_model_1$temperature))
     updateNumericInput(session, "llm_seed_model_1",                 value = llm_settings_model_1$llm_seed)
     if(llm_settings_model_1$model_lang == "mrgsolve" && requireNamespace("nonmem2mrgsolve", quietly = TRUE)) {
       updateCheckboxInput(session, "nonmem2mrgsolve_model_1",         value = llm_settings_model_1$nonmem2mrgsolve)
@@ -4623,18 +4470,27 @@ server <- function(input, output, session) {
     
     if(show_debugging_msg) message("llm_service_model_1: ", llm_service)
     
+    # One model name for the editor and every test compile: Generate (mcode_cache())
+    # then loads the model already built (same name, same code) instead of compiling it
+    # again (#66), and the retries replace one shared library instead of adding one each (#80)
+    llm_model_suffix <- new_model_suffix(session)
+    
     # ── Helper: update the ACE editor ─────────────────────────────────────────
     update_editor <- function(code) {
       shinyAce::updateAceEditor(
         session, "model_input",
-        value = paste0(pdf_preamble, '"', code, '"', paste0(mcode_texta_model_1, new_model_suffix(session), mcode_textb))
+        value = paste0(pdf_preamble, '"', code, '"', paste0(mcode_cache_texta_model_1, llm_model_suffix, mcode_textb))
       )
     }
     
     # ── Helper: compile and return the safely_mcode result ────────────────────
+    # The code is the escaped text put into the editor; compile the string the
+    # editor's code evaluates to, as Generate will
     compile_code <- function(code, suffix) {
-      model_name <- paste0("Model-1-LLM-", suffix, "-", new_model_suffix(session))
-      safely_mcode(model = model_name, code = code, recover = TRUE)
+      model_name <- paste0("Model-1-", llm_model_suffix)
+      out <- safely_mcode_cache(model = model_name, code = unescape_editor_string(code), recover = TRUE)
+      track_model_dll(session_model_dlls, "llm_1", out$result) # unloaded when replaced / at session end (#80)
+      out
     }
     
     # ── Helper: extract error message from a failed compilation ───────────────
@@ -4927,53 +4783,7 @@ server <- function(input, output, session) {
   
   output$model_name_ui_model_2 <- renderUI({
     shiny::req(input$llm_model_2) # use the live modal input, not the saved reactive
-    
-    if (input$llm_model_2 == "Gemini") {
-      textInput('model_gemini_model_2',
-                label = "Model (Gemini)",
-                value = llm_settings_model_2$model_gemini
-      )      
-    } else if (input$llm_model_2 == "Claude") {
-      textInput('model_anthropic_model_2',
-                label = "Model (Claude)",
-                value = llm_settings_model_2$model_anthropic
-      )     
-    } else if (input$llm_model_2 == "OpenAI") {
-      textInput('model_openai_model_2',
-                label = "Model (OpenAI)",
-                value = llm_settings_model_2$model_openai
-      )     
-    } else if (input$llm_model_2 == "OpenRouter") {
-      textInput('model_openrouter_model_2',
-                label = "Model (OpenRouter)",
-                value = llm_settings_model_2$model_openrouter
-      )
-    } else if (input$llm_model_2 == "OpenAI-Compatible") {
-      textInput('model_openai_compatible_model_2',
-                label = "Model (OpenAI-Compatible)",
-                value = llm_settings_model_2$model_openai_compatible
-      )
-    } else if (input$llm_model_2 == "Azure OpenAI") {
-      textInput('model_azure_model_2',
-                label = "Model (Azure)",
-                value = llm_settings_model_2$model_azure
-      )      
-    } else if (input$llm_model_2 == "AWS Bedrock") {
-      textInput('model_aws_model_2',
-                label = "Model (AWS Bedrock)",
-                value = llm_settings_model_2$model_aws
-      )
-    } else if (input$llm_model_2 == "DeepSeek") {
-      textInput('model_deepseek_model_2',
-                label = "Model (DeepSeek)",
-                value = llm_settings_model_2$model_deepseek
-      )
-    } else if (input$llm_model_2 == "Test Provider" | input$llm_model_2 == "Apollo") {
-      textInput('model_apollo_model_2',
-                label = "Model (Apollo)",
-                value = llm_settings_model_2$model_apollo
-      )
-    }
+    llm_model_input(input$llm_model_2, llm_settings_model_2, "_model_2") # blank: provider's default model
   })
   
   output$api_upload_ui_model_2 <- renderUI({
@@ -5015,12 +4825,12 @@ server <- function(input, output, session) {
     shiny::req(input$llm_model_2) # use the live modal input, not the saved reactive
     
     if (!(input$llm_model_2 %in% dify_services)) {
-      sliderInput('temperature_model_2',
-                  label = llm_temp_label,
-                  value = llm_settings_model_2$temperature,
-                  min = 0,
-                  max = 1,
-                  step = 0.1
+      numericInput('temperature_model_2',
+                   label = llm_temp_label,
+                   value = blank_if_unset(llm_settings_model_2$temperature), # blank: not sent
+                   min = 0,
+                   max = 1,
+                   step = 0.1
       )
     }    
   })
@@ -5180,16 +4990,16 @@ server <- function(input, output, session) {
     updateTextInput(session, "api_chat_model_2",                    value = default_llm_settings$api_chat)
     updateTextInput(session, "user_id_model_2",                     value = default_llm_settings$user_id)
     updateCheckboxInput(session, "reuse_context_model_2",           value = default_llm_settings$reuse_context)
-    updateTextInput(session, "model_gemini_model_2",                value = default_llm_settings$model_gemini)
-    updateTextInput(session, "model_openai_model_2",                value = default_llm_settings$model_openai)
-    updateTextInput(session, "model_anthropic_model_2",             value = default_llm_settings$model_anthropic)
-    updateTextInput(session, "model_openrouter_model_2",            value = default_llm_settings$model_openrouter)
-    updateTextInput(session, "model_openai_compatible_model_2",     value = default_llm_settings$model_openai_compatible)
-    updateTextInput(session, "model_deepseek_model_2",              value = default_llm_settings$model_deepseek)
-    updateTextInput(session, "model_apollo_model_2",                value = default_llm_settings$model_apollo)
-    updateTextInput(session, "model_azure_model_2",                 value = default_llm_settings$model_azure)
-    updateTextInput(session, "model_aws_model_2",                   value = default_llm_settings$model_aws)
-    updateSliderInput(session, "temperature_model_2",               value = default_llm_settings$temperature)
+    updateTextInput(session, "model_gemini_model_2",                value = blank_if_unset(default_llm_settings$model_gemini))
+    updateTextInput(session, "model_openai_model_2",                value = blank_if_unset(default_llm_settings$model_openai))
+    updateTextInput(session, "model_anthropic_model_2",             value = blank_if_unset(default_llm_settings$model_anthropic))
+    updateTextInput(session, "model_openrouter_model_2",            value = blank_if_unset(default_llm_settings$model_openrouter))
+    updateTextInput(session, "model_openai_compatible_model_2",     value = blank_if_unset(default_llm_settings$model_openai_compatible))
+    updateTextInput(session, "model_deepseek_model_2",              value = blank_if_unset(default_llm_settings$model_deepseek))
+    updateTextInput(session, "model_apollo_model_2",                value = blank_if_unset(default_llm_settings$model_apollo))
+    updateTextInput(session, "model_azure_model_2",                 value = blank_if_unset(default_llm_settings$model_azure))
+    updateTextInput(session, "model_aws_model_2",                   value = blank_if_unset(default_llm_settings$model_aws))
+    updateNumericInput(session, "temperature_model_2",               value = blank_if_unset(default_llm_settings$temperature))
     updateNumericInput(session, "llm_seed_model_2",                 value = default_llm_settings$llm_seed)
     updateCheckboxInput(session, "nonmem2mrgsolve_model_2",         value = default_llm_settings$nonmem2mrgsolve)
     updateCheckboxInput(session, "nonmem2rx_model_2",               value = default_llm_settings$nonmem2rx)
@@ -5240,16 +5050,16 @@ server <- function(input, output, session) {
     }
     updateTextInput(session, "user_id_model_2",                     value = llm_settings_model_2$user_id)
     updateCheckboxInput(session, "reuse_context_model_2",           value = llm_settings_model_2$reuse_context)
-    updateTextInput(session, "model_gemini_model_2",                value = llm_settings_model_2$model_gemini)
-    updateTextInput(session, "model_openai_model_2",                value = llm_settings_model_2$model_openai)
-    updateTextInput(session, "model_anthropic_model_2",             value = llm_settings_model_2$model_anthropic)
-    updateTextInput(session, "model_openrouter_model_2",            value = llm_settings_model_2$model_openrouter)
-    updateTextInput(session, "model_openai_compatible_model_2",     value = llm_settings_model_2$model_openai_compatible)
-    updateTextInput(session, "model_deepseek_model_2",              value = llm_settings_model_2$model_deepseek)
-    updateTextInput(session, "model_apollo_model_2",                value = llm_settings_model_2$model_apollo)
-    updateTextInput(session, "model_azure_model_2",                 value = llm_settings_model_2$model_azure)
-    updateTextInput(session, "model_aws_model_2",                   value = llm_settings_model_2$model_aws)
-    updateSliderInput(session, "temperature_model_2",               value = llm_settings_model_2$temperature)
+    updateTextInput(session, "model_gemini_model_2",                value = blank_if_unset(llm_settings_model_2$model_gemini))
+    updateTextInput(session, "model_openai_model_2",                value = blank_if_unset(llm_settings_model_2$model_openai))
+    updateTextInput(session, "model_anthropic_model_2",             value = blank_if_unset(llm_settings_model_2$model_anthropic))
+    updateTextInput(session, "model_openrouter_model_2",            value = blank_if_unset(llm_settings_model_2$model_openrouter))
+    updateTextInput(session, "model_openai_compatible_model_2",     value = blank_if_unset(llm_settings_model_2$model_openai_compatible))
+    updateTextInput(session, "model_deepseek_model_2",              value = blank_if_unset(llm_settings_model_2$model_deepseek))
+    updateTextInput(session, "model_apollo_model_2",                value = blank_if_unset(llm_settings_model_2$model_apollo))
+    updateTextInput(session, "model_azure_model_2",                 value = blank_if_unset(llm_settings_model_2$model_azure))
+    updateTextInput(session, "model_aws_model_2",                   value = blank_if_unset(llm_settings_model_2$model_aws))
+    updateNumericInput(session, "temperature_model_2",               value = blank_if_unset(llm_settings_model_2$temperature))
     updateNumericInput(session, "llm_seed_model_2",                 value = llm_settings_model_2$llm_seed)
     if(llm_settings_model_2$model_lang == "mrgsolve" && requireNamespace("nonmem2mrgsolve", quietly = TRUE)) {
       updateCheckboxInput(session, "nonmem2mrgsolve_model_2",         value = llm_settings_model_2$nonmem2mrgsolve)
@@ -5321,18 +5131,27 @@ server <- function(input, output, session) {
     
     if(show_debugging_msg) message("llm_service_model_2: ", llm_service)
     
+    # One model name for the editor and every test compile: Generate (mcode_cache())
+    # then loads the model already built (same name, same code) instead of compiling it
+    # again (#66), and the retries replace one shared library instead of adding one each (#80)
+    llm_model_suffix <- new_model_suffix(session)
+    
     # ── Helper: update the ACE editor ─────────────────────────────────────────
     update_editor <- function(code) {
       shinyAce::updateAceEditor(
         session, "model_input2",
-        value = paste0(pdf_preamble, '"', code, '"', paste0(mcode_texta_model_2, new_model_suffix(session), mcode_textb))
+        value = paste0(pdf_preamble, '"', code, '"', paste0(mcode_cache_texta_model_2, llm_model_suffix, mcode_textb))
       )
     }
     
     # ── Helper: compile and return the safely_mcode result ────────────────────
+    # The code is the escaped text put into the editor; compile the string the
+    # editor's code evaluates to, as Generate will
     compile_code <- function(code, suffix) {
-      model_name <- paste0("Model-2-LLM-", suffix, "-", new_model_suffix(session))
-      safely_mcode(model = model_name, code = code, recover = TRUE)
+      model_name <- paste0("Model-2-", llm_model_suffix)
+      out <- safely_mcode_cache(model = model_name, code = unescape_editor_string(code), recover = TRUE)
+      track_model_dll(session_model_dlls, "llm_2", out$result) # unloaded when replaced / at session end (#80)
+      out
     }
     
     # ── Helper: extract error message from a failed compilation ───────────────
@@ -6916,7 +6735,6 @@ server <- function(input, output, session) {
   output$auc_min_model_1      <- shinydashboard::renderValueBox({create_value_box(react_metrics_min_model_1(), 'AUC_ranged' ,     'AUC' , color = "olive", sigdig = input$digits_model_1, dp = input$dp_checkbox_model_1)})
   output$tmax_min_model_1     <- shinydashboard::renderValueBox({create_value_box(react_metrics_min_model_1(), 'TMAX_ranged',     'Tmax', color = "olive", sigdig = input$digits_model_1, dp = input$dp_checkbox_model_1)})
   output$tmin_min_model_1     <- shinydashboard::renderValueBox({create_value_box(react_metrics_min_model_1(), 'TMIN_ranged',     'Tmin', color = "olive", sigdig = input$digits_model_1, dp = input$dp_checkbox_model_1)})
-  output$cfbpct_min_model_1   <- shinydashboard::renderValueBox({create_value_box(react_metrics_min_model_1(), 'CFBPCT_ranged',   '% CFB', color = "olive", sigdig = input$digits_model_1, dp = input$dp_checkbox_model_1)})
   output$mcfbpct_min_model_1  <- shinydashboard::renderValueBox({create_value_box(react_metrics_min_model_1(), 'MEANCFBPCT_ranged',   'Mean % CFB', color = "olive", sigdig = input$digits_model_1, dp = input$dp_checkbox_model_1)})
   output$nadirpct_min_model_1 <- shinydashboard::renderValueBox({create_value_box(react_metrics_min_model_1(), 'NADIRPCT_ranged', 'Nadir % CFB', color = "olive", sigdig = input$digits_model_1, dp = input$dp_checkbox_model_1)})
   
@@ -6926,7 +6744,6 @@ server <- function(input, output, session) {
   output$auc_mid_model_1      <- shinydashboard::renderValueBox({create_value_box(react_metrics_mid_model_1(), 'AUC_ranged' ,     'AUC' , color = "orange", sigdig = input$digits_model_1, dp = input$dp_checkbox_model_1)})
   output$tmax_mid_model_1     <- shinydashboard::renderValueBox({create_value_box(react_metrics_mid_model_1(), 'TMAX_ranged',     'Tmax', color = "orange", sigdig = input$digits_model_1, dp = input$dp_checkbox_model_1)})
   output$tmin_mid_model_1     <- shinydashboard::renderValueBox({create_value_box(react_metrics_mid_model_1(), 'TMIN_ranged',     'Tmin', color = "orange", sigdig = input$digits_model_1, dp = input$dp_checkbox_model_1)})
-  output$cfbpct_mid_model_1   <- shinydashboard::renderValueBox({create_value_box(react_metrics_mid_model_1(), 'CFBPCT_ranged',   '% CFB', color = "orange", sigdig = input$digits_model_1, dp = input$dp_checkbox_model_1)})
   output$mcfbpct_mid_model_1  <- shinydashboard::renderValueBox({create_value_box(react_metrics_mid_model_1(), 'MEANCFBPCT_ranged',   'Mean % CFB', color = "orange", sigdig = input$digits_model_1, dp = input$dp_checkbox_model_1)})
   output$nadirpct_mid_model_1 <- shinydashboard::renderValueBox({create_value_box(react_metrics_mid_model_1(), 'NADIRPCT_ranged', 'Nadir % CFB', color = "orange", sigdig = input$digits_model_1, dp = input$dp_checkbox_model_1)})
   
@@ -6936,7 +6753,6 @@ server <- function(input, output, session) {
   output$auc_max_model_1      <- shinydashboard::renderValueBox({create_value_box(react_metrics_max_model_1(), 'AUC_ranged' ,     'AUC' , color = "purple", sigdig = input$digits_model_1, dp = input$dp_checkbox_model_1)})
   output$tmax_max_model_1     <- shinydashboard::renderValueBox({create_value_box(react_metrics_max_model_1(), 'TMAX_ranged',     'Tmax', color = "purple", sigdig = input$digits_model_1, dp = input$dp_checkbox_model_1)})
   output$tmin_max_model_1     <- shinydashboard::renderValueBox({create_value_box(react_metrics_max_model_1(), 'TMIN_ranged',     'Tmin', color = "purple", sigdig = input$digits_model_1, dp = input$dp_checkbox_model_1)})
-  output$cfbpct_max_model_1   <- shinydashboard::renderValueBox({create_value_box(react_metrics_max_model_1(), 'CFBPCT_ranged',   '% CFB', color = "purple", sigdig = input$digits_model_1, dp = input$dp_checkbox_model_1)})
   output$mcfbpct_max_model_1  <- shinydashboard::renderValueBox({create_value_box(react_metrics_max_model_1(), 'MEANCFBPCT_ranged',   'Mean % CFB', color = "purple", sigdig = input$digits_model_1, dp = input$dp_checkbox_model_1)})
   output$nadirpct_max_model_1 <- shinydashboard::renderValueBox({create_value_box(react_metrics_max_model_1(), 'NADIRPCT_ranged', 'Nadir % CFB', color = "purple", sigdig = input$digits_model_1, dp = input$dp_checkbox_model_1)})
   
@@ -7253,7 +7069,6 @@ server <- function(input, output, session) {
   output$auc_min_model_2      <- shinydashboard::renderValueBox({create_value_box(react_metrics_min_model_2(), 'AUC_ranged' ,     'AUC' , color = "olive", sigdig = input$digits_model_2, dp = input$dp_checkbox_model_2)})
   output$tmax_min_model_2     <- shinydashboard::renderValueBox({create_value_box(react_metrics_min_model_2(), 'TMAX_ranged',     'Tmax', color = "olive", sigdig = input$digits_model_2, dp = input$dp_checkbox_model_2)})
   output$tmin_min_model_2     <- shinydashboard::renderValueBox({create_value_box(react_metrics_min_model_2(), 'TMIN_ranged',     'Tmin', color = "olive", sigdig = input$digits_model_2, dp = input$dp_checkbox_model_2)})
-  output$cfbpct_min_model_2   <- shinydashboard::renderValueBox({create_value_box(react_metrics_min_model_2(), 'CFBPCT_ranged',   '% CFB', color = "olive", sigdig = input$digits_model_2, dp = input$dp_checkbox_model_2)})
   output$mcfbpct_min_model_2  <- shinydashboard::renderValueBox({create_value_box(react_metrics_min_model_2(), 'MEANCFBPCT_ranged',   'Mean % CFB', color = "olive", sigdig = input$digits_model_2, dp = input$dp_checkbox_model_2)})
   output$nadirpct_min_model_2 <- shinydashboard::renderValueBox({create_value_box(react_metrics_min_model_2(), 'NADIRPCT_ranged', 'Nadir % CFB', color = "olive", sigdig = input$digits_model_2, dp = input$dp_checkbox_model_2)})
   
@@ -7263,7 +7078,6 @@ server <- function(input, output, session) {
   output$auc_mid_model_2      <- shinydashboard::renderValueBox({create_value_box(react_metrics_mid_model_2(), 'AUC_ranged' ,     'AUC' , color = "orange", sigdig = input$digits_model_2, dp = input$dp_checkbox_model_2)})
   output$tmax_mid_model_2     <- shinydashboard::renderValueBox({create_value_box(react_metrics_mid_model_2(), 'TMAX_ranged',     'Tmax', color = "orange", sigdig = input$digits_model_2, dp = input$dp_checkbox_model_2)})
   output$tmin_mid_model_2     <- shinydashboard::renderValueBox({create_value_box(react_metrics_mid_model_2(), 'TMIN_ranged',     'Tmin', color = "orange", sigdig = input$digits_model_2, dp = input$dp_checkbox_model_2)})
-  output$cfbpct_mid_model_2   <- shinydashboard::renderValueBox({create_value_box(react_metrics_mid_model_2(), 'CFBPCT_ranged',   '% CFB', color = "orange", sigdig = input$digits_model_2, dp = input$dp_checkbox_model_2)})
   output$mcfbpct_mid_model_2  <- shinydashboard::renderValueBox({create_value_box(react_metrics_mid_model_2(), 'MEANCFBPCT_ranged',   'Mean % CFB', color = "orange", sigdig = input$digits_model_2, dp = input$dp_checkbox_model_2)})
   output$nadirpct_mid_model_2 <- shinydashboard::renderValueBox({create_value_box(react_metrics_mid_model_2(), 'NADIRPCT_ranged', 'Nadir % CFB', color = "orange", sigdig = input$digits_model_2, dp = input$dp_checkbox_model_2)})
   
@@ -7273,7 +7087,6 @@ server <- function(input, output, session) {
   output$auc_max_model_2      <- shinydashboard::renderValueBox({create_value_box(react_metrics_max_model_2(), 'AUC_ranged' ,     'AUC' , color = "purple", sigdig = input$digits_model_2, dp = input$dp_checkbox_model_2)})
   output$tmax_max_model_2     <- shinydashboard::renderValueBox({create_value_box(react_metrics_max_model_2(), 'TMAX_ranged',     'Tmax', color = "purple", sigdig = input$digits_model_2, dp = input$dp_checkbox_model_2)})
   output$tmin_max_model_2     <- shinydashboard::renderValueBox({create_value_box(react_metrics_max_model_2(), 'TMIN_ranged',     'Tmin', color = "purple", sigdig = input$digits_model_2, dp = input$dp_checkbox_model_2)})
-  output$cfbpct_max_model_2   <- shinydashboard::renderValueBox({create_value_box(react_metrics_max_model_2(), 'CFBPCT_ranged',   '% CFB', color = "purple", sigdig = input$digits_model_2, dp = input$dp_checkbox_model_2)})
   output$mcfbpct_max_model_2  <- shinydashboard::renderValueBox({create_value_box(react_metrics_max_model_2(), 'MEANCFBPCT_ranged',   'Mean % CFB', color = "purple", sigdig = input$digits_model_2, dp = input$dp_checkbox_model_2)})
   output$nadirpct_max_model_2 <- shinydashboard::renderValueBox({create_value_box(react_metrics_max_model_2(), 'NADIRPCT_ranged', 'Nadir % CFB', color = "purple", sigdig = input$digits_model_2, dp = input$dp_checkbox_model_2)})
   
@@ -7406,8 +7219,12 @@ server <- function(input, output, session) {
   batch_signature_model_1     <- reactiveVal(NULL)
   batch_signature_now_model_1 <- function() {
     mod <- changed_reacted_param_model_1()
+    # Also the dosing options and the batch table itself (Reference/Lower/Upper edits) (#81)
     rlang::hash(list(mod@model, as.list(mrgsolve::param(mod)), as.matrix(mrgsolve::omat(mod)), as.matrix(mrgsolve::smat(mod)),
-                     dosing_regimen_model_1(), sampling_options()))
+                     dosing_regimen_model_1(), sampling_options(),
+                     isTRUE(input$wt_based_dosing_checkbox), input$wt_based_dosing_name,
+                     model_duration_argument_model_1(), model_rate_argument_model_1(),
+                     batch_table_values(tor_tab_new_model_1()), isTRUE(input$tor_do_gradient_model_1)))
   }
   observe({
     # Only warn while the batch plots are on screen (not while editing parameters on the
@@ -7422,7 +7239,7 @@ server <- function(input, output, session) {
     shiny::req(!is.null(sig))
     now <- tryCatch(batch_signature_now_model_1(), error = function(e) NULL)
     if (!is.null(now) && !identical(now, sig)) {
-      showNotification("Batch run results (tornado/spider) are out of date: the model, dosing or sampling changed since they were generated. Click 'Batch Run' again.",
+      showNotification("Batch run results (tornado/spider) are out of date: the model, dosing, sampling or batch run table changed since they were generated. Click 'Batch Run' again.",
                        type = "warning", duration = NULL, id = "batch_stale_model_1")
     } else {
       removeNotification("batch_stale_model_1")
@@ -7766,8 +7583,12 @@ server <- function(input, output, session) {
   batch_signature_model_2     <- reactiveVal(NULL)
   batch_signature_now_model_2 <- function() {
     mod <- changed_reacted_param_model_2()
+    # Also the dosing options and the batch table itself (Reference/Lower/Upper edits) (#81)
     rlang::hash(list(mod@model, as.list(mrgsolve::param(mod)), as.matrix(mrgsolve::omat(mod)), as.matrix(mrgsolve::smat(mod)),
-                     dosing_regimen_model_2(), sampling_options()))
+                     dosing_regimen_model_2(), sampling_options(),
+                     isTRUE(input$wt_based_dosing_checkbox_2), input$wt_based_dosing_name_2,
+                     model_duration_argument_model_2(), model_rate_argument_model_2(),
+                     batch_table_values(tor_tab_new_model_2()), isTRUE(input$tor_do_gradient_model_2)))
   }
   observe({
     # Only warn while the batch plots are on screen (not while editing parameters on the
@@ -7782,7 +7603,7 @@ server <- function(input, output, session) {
     shiny::req(!is.null(sig))
     now <- tryCatch(batch_signature_now_model_2(), error = function(e) NULL)
     if (!is.null(now) && !identical(now, sig)) {
-      showNotification("Batch run results (tornado/spider) are out of date: the model, dosing or sampling changed since they were generated. Click 'Batch Run' again.",
+      showNotification("Batch run results (tornado/spider) are out of date: the model, dosing, sampling or batch run table changed since they were generated. Click 'Batch Run' again.",
                        type = "warning", duration = NULL, id = "batch_stale_model_2")
     } else {
       removeNotification("batch_stale_model_2")
@@ -8845,21 +8666,32 @@ server <- function(input, output, session) {
     }
   )
   
-  observeEvent(changed_reacted_param_model_1(), {
-    if (!shinyAce::is.empty(mrgsolve::as.matrix(mrgsolve::omat(changed_reacted_param_model_1())))) {
-      tmp <- extract_matrix(changed_reacted_param_model_1(), name_of_matrix = "omega", debug = show_debugging_msg)
-      extracted_omega_model_1(tmp)
+  # The model's own OMEGA/SIGMA, read when the model is compiled (and by Reset).
+  # Not on every parameter change: that reset matrices edited by the user (#44)
+  read_model_matrices_model_1 <- function() {
+    mod <- inputted_model_1()
+    if (!mrgsolve::is.mrgmod(mod)) return(invisible(NULL))
+    if (!shinyAce::is.empty(mrgsolve::as.matrix(mrgsolve::omat(mod)))) {
+      extracted_omega_model_1(extract_matrix(mod, name_of_matrix = "omega", debug = show_debugging_msg))
       iiv_checkpoint_model_1$extract_model_omega <- TRUE
     }
-    
-    if (!shinyAce::is.empty(mrgsolve::as.matrix(mrgsolve::smat(changed_reacted_param_model_1())))) {
-      tmp1 <- extract_matrix(changed_reacted_param_model_1(), name_of_matrix = "sigma", debug = show_debugging_msg)
-      extracted_sigma_model_1(tmp1)
+    if (!shinyAce::is.empty(mrgsolve::as.matrix(mrgsolve::smat(mod)))) {
+      extracted_sigma_model_1(extract_matrix(mod, name_of_matrix = "sigma", debug = show_debugging_msg))
       iiv_checkpoint_model_1$extract_model_sigma <- TRUE
     }
+    invisible(NULL)
+  }
+  
+  # Bumped by Reset so the tables are redrawn even when the stored matrices did not
+  # change (edits typed into a table but not yet applied)
+  iiv_reset_count_model_1 <- reactiveVal(0)
+  
+  observeEvent(inputted_model_1(), {
+    read_model_matrices_model_1()
   })
   
-  omega_matrix_model_1 <- eventReactive(extracted_omega_model_1(), {
+  omega_matrix_model_1 <- eventReactive(list(extracted_omega_model_1(), iiv_reset_count_model_1()), {
+    shiny::req(!is.null(extracted_omega_model_1()))
     rhandsontable::rhandsontable(extracted_omega_model_1(), colTypes = rep("text", ncol(extracted_omega_model_1())), contextMenu = FALSE) %>%
       rhandsontable::hot_cols(renderer = "
              function(instance, td, row, col, prop, value, cellProperties) {
@@ -8875,7 +8707,8 @@ server <- function(input, output, session) {
     omega_matrix_model_1()
   })
   
-  sigma_matrix_model_1 <- eventReactive(extracted_sigma_model_1(), {
+  sigma_matrix_model_1 <- eventReactive(list(extracted_sigma_model_1(), iiv_reset_count_model_1()), {
+    shiny::req(!is.null(extracted_sigma_model_1()))
     rhandsontable::rhandsontable(extracted_sigma_model_1(), colTypes = rep("text", ncol(extracted_sigma_model_1())), contextMenu = FALSE) %>%
       rhandsontable::hot_cols(renderer = "
            function(instance, td, row, col, prop, value, cellProperties) {
@@ -8890,6 +8723,13 @@ server <- function(input, output, session) {
   output$sigma_model_1 <- rhandsontable::renderRHandsontable({
     sigma_matrix_model_1()
   })
+  
+  # Reset: the model code's original OMEGA/SIGMA, back in the tables and in the model
+  observeEvent(input$reset_iiv_model_1, {
+    shiny::req(mrgsolve::is.mrgmod(inputted_model_1()))
+    read_model_matrices_model_1()
+    iiv_reset_count_model_1(iiv_reset_count_model_1() + 1)
+  }, label = 'reset_iiv_model_1')
   
   observeEvent(input$iiv_action_model_1, {
     if (iiv_checkpoint_model_1$extract_model_omega && !shinyAce::is.empty(input$omega_model_1)) {
@@ -9697,22 +9537,33 @@ server <- function(input, output, session) {
     }
   )
   
-  observeEvent(changed_reacted_param_model_2(), {
-    if (!shinyAce::is.empty(mrgsolve::as.matrix(mrgsolve::omat(changed_reacted_param_model_2())))) {
-      tmp <- extract_matrix(changed_reacted_param_model_2(), name_of_matrix = "omega", debug = show_debugging_msg)
-      extracted_omega_model_2(tmp)
+  # The model's own OMEGA/SIGMA, read when the model is compiled (and by Reset).
+  # Not on every parameter change: that reset matrices edited by the user (#44)
+  read_model_matrices_model_2 <- function() {
+    mod <- inputted_model_2()
+    if (!mrgsolve::is.mrgmod(mod)) return(invisible(NULL))
+    if (!shinyAce::is.empty(mrgsolve::as.matrix(mrgsolve::omat(mod)))) {
+      extracted_omega_model_2(extract_matrix(mod, name_of_matrix = "omega", debug = show_debugging_msg))
       iiv_checkpoint_model_2$extract_model_omega <- TRUE
     }
-    
-    if (!shinyAce::is.empty(mrgsolve::as.matrix(mrgsolve::smat(changed_reacted_param_model_2())))) {
-      tmp1 <- extract_matrix(changed_reacted_param_model_2(), name_of_matrix = "sigma", debug = show_debugging_msg)
-      extracted_sigma_model_2(tmp1)
+    if (!shinyAce::is.empty(mrgsolve::as.matrix(mrgsolve::smat(mod)))) {
+      extracted_sigma_model_2(extract_matrix(mod, name_of_matrix = "sigma", debug = show_debugging_msg))
       iiv_checkpoint_model_2$extract_model_sigma <- TRUE
     }
+    invisible(NULL)
+  }
+  
+  # Bumped by Reset so the tables are redrawn even when the stored matrices did not
+  # change (edits typed into a table but not yet applied)
+  iiv_reset_count_model_2 <- reactiveVal(0)
+  
+  observeEvent(inputted_model_2(), {
+    read_model_matrices_model_2()
     
   })
   
-  omega_matrix_model_2 <- eventReactive(extracted_omega_model_2(), {
+  omega_matrix_model_2 <- eventReactive(list(extracted_omega_model_2(), iiv_reset_count_model_2()), {
+    shiny::req(!is.null(extracted_omega_model_2()))
     rhandsontable::rhandsontable(extracted_omega_model_2(), colTypes = rep("text", ncol(extracted_omega_model_2())), contextMenu = FALSE) %>%
       rhandsontable::hot_cols(renderer = "
              function(instance, td, row, col, prop, value, cellProperties) {
@@ -9728,7 +9579,8 @@ server <- function(input, output, session) {
     omega_matrix_model_2()
   })
   
-  sigma_matrix_model_2 <- eventReactive(extracted_sigma_model_2(), {
+  sigma_matrix_model_2 <- eventReactive(list(extracted_sigma_model_2(), iiv_reset_count_model_2()), {
+    shiny::req(!is.null(extracted_sigma_model_2()))
     rhandsontable::rhandsontable(extracted_sigma_model_2(), colTypes = rep("text", ncol(extracted_sigma_model_2())), contextMenu = FALSE) %>%
       rhandsontable::hot_cols(renderer = "
            function(instance, td, row, col, prop, value, cellProperties) {
@@ -9744,6 +9596,13 @@ server <- function(input, output, session) {
   output$sigma_model_2 <- rhandsontable::renderRHandsontable({
     sigma_matrix_model_2()
   })
+  
+  # Reset: the model code's original OMEGA/SIGMA, back in the tables and in the model
+  observeEvent(input$reset_iiv_model_2, {
+    shiny::req(mrgsolve::is.mrgmod(inputted_model_2()))
+    read_model_matrices_model_2()
+    iiv_reset_count_model_2(iiv_reset_count_model_2() + 1)
+  }, label = 'reset_iiv_model_2')
   
   observeEvent(input$iiv_action_model_2, {
     #message('sanity check')
@@ -10281,6 +10140,13 @@ server <- function(input, output, session) {
       )
     }
   )
+  # Inputs created by renderUI on tabs that may be hidden when a session is loaded (Model 2's
+  # parameters, the custom covariate settings) are rendered even while hidden, so that the
+  # restored values are not lost (previously they reverted to their defaults)
+  for (id in c("param_output_model_1", "param_output_model_2",
+               paste0("custom_cov_", 1:3, "_ui_model_", rep(1:2, each = 3)))) {
+    outputOptions(output, id, suspendWhenHidden = FALSE)
+  }
 } # end of server
 
 # Global options and the random-number state are set when the app starts and
